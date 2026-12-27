@@ -1,0 +1,41 @@
+\section{A repair-only law on 19 works}
+\label{app:nineteen}
+
+Keep every first review of the seed 3 example fixed, along with 701 scored loops and 537 eligible for the clear comparison. Each loop can end as observed. Its other choices repair only defects named in the first review, make no further edits, and allow approval in rounds 2 through 8 or no approval by the cap. Minimise the pooled excess over these choices for each loop. Add within work to obtain $a_i$. Of the 81 scheduled works five contribute no scores. Keep those five in their jackknife strata.
+
+Section~\ref{sec:envelope} gives $c_\star=12.43845661$ to the displayed precision and maximum probability 0.02601592 of the observed vector under the restricted pooled null. Round each retention probability \emph{down} to a thousandth. The following table defines the resulting independent draws. Column entries are chances per thousand for retaining the work's observed vector. Otherwise use the minimising vector. Retain every unlisted work with certainty.
+
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Set & Work numbers & Retention cutoffs in the same order\\
+\midrule
+Calibration functions & 2 & 921\\
+Calibration mathematics & 0, 1, 2, 3, 5 & 850, 810, 772, 731, 782\\
+New functions & 5, 6, 7, 11, 12 & 838, 929, 840, 945, 931\\
+New mathematics & 6, 7, 8, 9 & 961, 656, 605, 800\\
+New mathematics & 11, 15, 16, 19 & 634, 925, 913, 977\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The expected excess becomes $-0.153016$ nats, giving a mean gain of 0.009782 per scored loop. The product of retention probabilities is 0.0256977106 to ten decimal places. This alone lower bounds the false declaration probability. To establish equality it remains to exclude every other draw.
+
+\paragraph{Five or more switches.}
+Every switch removes at least 12.72829 nats. Five remove over 63.64 nats against an initial excess of 53.006274. The pooled point estimate itself then fails to reach the margin.
+
+\paragraph{One to four switches.}
+For each subset recompute the stratified deletion variance $V$ from the switched work totals as in Section~\ref{sec:method}. With $S$ the switched total excess, the pooled lower limit cannot exceed $0.01+S/701-2\sqrt{V}$ whenever it is defined. The one-sided 0.9875 Student critical value exceeds two. An undefined limit cannot pass.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Number switched & 1 & 2 & 3 & 4\\
+\midrule
+Subsets checked & 19 & 171 & 969 & 3,876\\
+Largest upper bound (rounded up) & 0.00461 & $-0.02018$ & $-0.04451$ & $-0.06849$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The 5,035 nonempty subsets above all fail against pooling. Only the unchanged draw passes among $2^{19}=524{,}288$ possibilities. The probability under this law is therefore 2.5698\% to four decimal places in percent. The search selected these works after inspecting the fit. The result challenges uniform error control over the stated laws, with no evidence that deployed authors follow such a law.

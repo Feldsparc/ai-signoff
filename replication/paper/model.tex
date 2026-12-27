@@ -1,0 +1,37 @@
+\section{What goes into an approval}
+\label{sec:model}
+
+\paragraph{A different target.}
+We now leave the benchmark. Suppose a reviewer judges an entire, immutable version and an independent audit can determine whether it contains \emph{any} defect. This includes defects outside a planted key. The quantities below concern that hypothetical version at review time. None of its probabilities is estimated by the run count in Table~\ref{tab:end}.
+
+Fix the material, reviewer, standard and information available on entering a review. Write $A$ for approval and $Y$ for the event that the current version contains at least one defect. The risk of interest is $\Pr(Y\mid A)$. For a sequence of reviews ending at a cap, one must also specify how to weight approvals in different rounds.
+
+\subsection{What marginal error rates identify}
+Here an objection means a \emph{blocking} objection. Assume every review gives a verdict and the reviewer approves exactly when there are no blocks. Let $\pi=\Pr(Y)$ be in $(0,1)$. In class $y\in\{0,1\}$, let $r_{yj}$ denote the probability of an objection to unit $j$. Include a separate indicator for any other reason to block. Without assumptions about dependence, the classical Fr\'echet bounds on $a_y=\Pr(A\mid Y=y)$ are
+\[
+ L_y=\max\{0,1-\textstyle\sum_j r_{yj}\}
+ \quad\le a_y\le\quad U_y=1-\max_j r_{yj}.
+\]
+Indeed, the union of the objection events has probability between the largest marginal and the sum capped at one. On a unit interval, nest the events to attain the smallest union. For the largest union, lay their intervals end to end, wrapping at one. Mixing the resulting laws fills the interval without changing any marginal.
+
+If the overall approval rate $a>0$ is also known, the joint mass $z=\Pr(Y,A)$ must satisfy
+\begin{equation}
+\label{eq:risk}
+\max\{\pi L_1,a-(1-\pi)U_0\}\ \le z\le\
+\min\{\pi U_1,a-(1-\pi)L_0\}.
+\end{equation}
+Divide by $a$ for the risk. An empty interval signals incompatible inputs. Every feasible point can be attained by choosing the two class laws separately, with approval rates $z/\pi$ and $(a-z)/(1-\pi)$. Without $a$, substitute the opposite endpoints for $a_1$ and $a_0$ in $\pi a_1/(\pi a_1+(1-\pi)a_0)$, considering only positive denominators. If one class cannot approve, every approval comes from the other.
+
+\paragraph{A numerical example.}
+Half of the works contain one defective unit in a fixed position and half are clean. Each has eight units. The reviewer objects to the defective unit with probability 0.8 and to each correct unit with probability 0.02. There are no other blocks. The approval intervals are $[0.06,0.20]$ with a defect and $[0.84,0.98]$ without. Thus the risk among approvals can range from $3/52$ to $5/26$ (5.8\% to 19.2\%). Observing a 55\% approval rate would narrow the range to $6/55$ through $2/11$ (10.9\% to 18.2\%). The 55\% figure and the objection rates are hypothetical. In a repair loop, previous blocks can change every input, including prevalence. For example, in the proposed design with at most eight rounds, partition approved loops by the round of approval. The overall risk is a weighted mean of the round-specific risks with weights $\Pr(T=t\mid T\le8)$, where $T=9$ records reaching the cap without approval. The formula above can bound each risk using inputs conditional on reaching that round. Applying first-round rates throughout would require evidence that selection and revision preserve them.
+
+\subsection{A model that can be wrong}
+For a given work with defective units $D$ and correct units $C$, suppose that objections are conditionally independent, with rates $p_i$ and $q_j$ and no other blocks. Then
+\begin{equation}
+\label{eq:approve}
+\Pr(A\mid D,C,p,q)=\prod_{i\in D}(1-p_i)\prod_{j\in C}(1-q_j).
+\end{equation}
+Under this assumption the example without an observed approval rate gives a risk of $10/59$ (16.9\%). The model also makes predictions about selection and size.
+
+\paragraph{Repeated misses.}
+If a defect has persistent detection probability $p\sim\mathrm{Beta}(a,b)$ and successive looks are independent given $p$, its chance of detection after $T$ misses is $a/(a+b+T)$. This follows by weighting the density by $(1-p)^T$. Easy defects disappear first, a familiar effect in reliability growth and repeated AI checks \citep{littlewood1981,han2026}. A change to the defect or its surrounding context could change $p$.

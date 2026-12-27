@@ -1,0 +1,76 @@
+\section{How much can a single record establish?}
+\label{sec:envelope}
+
+Suppose a reviewer looks at a piece of work, asks for changes and may eventually approve. A forecast predicts both when this happens and how many defects remain. Twelve reviews of the same work may all miss the same defect. If a rule declares that one forecast wins on 701 scored reviews, how much can those scores establish when they come from just 81 works?
+
+A useful first question is how much probability a distribution satisfying the null can put on \emph{exactly that record}. If this probability exceeds the entire error budget, any rule that always declares success there fails, regardless of how conservatively it treats other outcomes.
+
+\subsection{The sampling unit and the target}
+
+Fix the schedule, calibration and fitted forecasts. Work $i$ produces a record $Z_i$ on a finite nonempty support $\mathcal S_i$. Different works are independent and can have different laws. Within a work we allow unrestricted dependence. For one comparison, let $K_i$ be the number of scored loops and $G_i$ their total gain in natural log probability over the rival. Set $X_i=G_i-\delta K_i$ with margin $\delta=0.01$. Require $\sum_i\mathrm E K_i>0$. Then
+\[
+  \theta=\frac{\sum_i\mathrm E G_i}{\sum_i\mathrm E K_i},
+  \qquad H_0:\ \theta\le\delta
+  \quad\Longleftrightarrow\quad \sum_i\mathrm E X_i\le0 .
+\]
+A complete record can include the initial decisions, so $K_i$ can vary. Later we condition on the first reviews and change the support to continuations only. Then every $K_i$ is fixed. The same calculation applies to both nulls, but they answer different questions.
+
+\subsection{Exact maximum probability under the null}
+
+Allow all product laws on the stated supports with a positive expected denominator. Assume a nonempty null. Fix a vector $z$ with a positive total scored count. Write
+\[
+ a_i=\min_{s\in\mathcal S_i}X_i(s),\quad x_i=X_i(z_i),\quad
+ d_i=x_i-a_i,\qquad B=-\sum_i a_i .
+\]
+For each work choose $z_i^-$ in $\mathcal S_i$ with $X_i(z_i^-)=a_i$. Such a record exists because the allowed set is finite and nonempty. Our model permits any combination of these choices across works. This attainability matters when constructing the law that achieves the bound. A formal lower bound on the score of an impossible repair could give a conservative test but cannot supply that law. Since the null is nonempty, $B\ge0$.
+
+\paragraph{Proposition.}
+Let $M$ be the largest null probability of $z$. If $\sum_i x_i\le0$, then $M=1$. If $\sum_i x_i>0$ and $B=0$, then $M=0$. In the remaining case choose $c_\star$ and $p_i$ by
+\[
+ \sum_i \min(d_i,c_\star)=B,\qquad
+ p_i=\frac{c_\star}{\max(d_i,c_\star)},
+ \qquad M=\prod_i p_i .
+\]
+Here $p_i$ is the chance of retaining the observed record on work $i$. A work with $d_i=0$ is already at its minimum. Keep it with certainty, as for any $d_i\le c_\star$. Larger gaps get smaller retention probabilities.
+
+\paragraph{Computing the minima.}
+Initialise the candidate for $z_i^-$ at $z_i$. Visit each allowed record once, replacing the candidate whenever its excess is strictly smaller. This takes $|\mathcal S_i|$ score evaluations and preserves the observation at a tie for the minimum. When a work's support is a Cartesian product of loop endings and excess adds across loops, scan each loop's allowed cells separately and concatenate the minimisers. Each term then reaches its lower bound simultaneously. This shortcut fails if one edit constrains another loop. In that case search the joint feasible set. Finiteness guarantees a minimum but enumeration can be expensive.
+
+\paragraph{Finding the threshold.}
+Since $\sum_i d_i=B+\sum_i x_i>B>0$, the continuous function $F(c)=\sum_i\min(d_i,c)$ starts at zero and ends above $B$ at $D=\max_i d_i$. For $0\le u<v\le D$, a term with $d_i=D$ alone adds $v-u$ and the others never decrease. Thus there is exactly one solution. For computation, sort the gaps from largest to smallest. If the largest $m$ exceed $c_\star$, then $c_\star=(B-\sum_{j>m}d_{(j)})/m$. Try $m=1,\ldots,n$ and retain the solution with $d_{(m)}>c_\star\ge d_{(m+1)}$, setting $d_{(n+1)}=0$.
+
+\paragraph{Proof.}
+In the first case the observed vector alone satisfies the null. When $B=0$ every work must attain its minimum almost surely under the null, ruling out a vector with positive total excess. Otherwise let $q_i$ be the chance of exactly $z_i$. The expected excess on work $i$ is at least $a_i+q_i d_i$, so $\sum_i q_i d_i\le B$. For positive $q_i$,
+\[
+ \sum_i\log(q_i/p_i)\le\sum_i(q_i-p_i)/p_i
+ \le\sum_i d_i(q_i-p_i)/c_\star\le0 .
+\]
+The middle inequality is equality for $p_i<1$. For $p_i=1$ use $q_i-1\le0$ and $d_i\le c_\star$. Zero $q_i$ give zero joint mass. Independence now bounds the probability of $z$ by $\prod_i p_i$. To attain it, independently retain $z_i$ with probability $p_i$ and otherwise take $z_i^-$. The total expected excess is $\sum_i(a_i+p_i d_i)=-B+F(c_\star)=0$. Positive mass on $z$ ensures a positive expected count even when some alternatives score no loops. \hfill$\square$
+
+\paragraph{Decisions.}
+For a claim requiring every comparison to succeed, the null is the union of their nulls. Take the largest $M$ across those comparisons on the common record, fixing irrelevant outcomes at their observed values. Write $\phi(z)$ for the probability of declaring at $z$ over the rule's own random draw. For a maximising null law $P^*$ the contribution from $z$ alone gives
+\[
+ M\phi(z)\le \mathrm E_{P^*}\phi(Z)\le\alpha .
+\]
+Thus $\phi(z)\le\min(1,\alpha/M)$ for $M>0$. If $M=0$ the only constraint at $z$ is $\phi(z)\le1$. These caps are sharp for a single prespecified vector. Declaring there at the cap and nowhere else costs at most $M\phi(z)$ under every null law. It does not follow that one rule can reach the limit at many vectors.
+
+\subsection{The connection to a test chosen in advance}
+
+For a prespecified $z$ with $M>0$, the universal-inference likelihood ratio for a point mass at $z$ against the supremum null likelihood has value $1/M$ there and can be set to zero elsewhere \citep{wasserman2020,larsson2024}. Any nonnegative statistic with null expectation at most one, called an e-value, has value at most $1/M$ there. The contribution here is computing $M$ for a sum constraint on heterogeneous independent works and connecting it to a simple family of tests.
+
+Before seeing the outcomes, allocate targets $t_i$ summing to zero and fix $c>0$ with $c\ge\max_i(t_i-a_i)$. The target measures the contribution we ask of a work. The scale $c$ keeps each factor nonnegative even at $a_i$. Independence makes the expectation of the product equal to the product of the expected factors. Their arithmetic mean is $1+\sum_i\mathrm E X_i/(nc)$ because the targets cancel. The arithmetic--geometric mean inequality gives
+\begin{equation}
+\label{eq:product}
+ E=\prod_{i=1}^n\left(1+\frac{X_i-t_i}{c}\right),\qquad
+ \mathrm E[E]\le\left(1+\frac{\sum_i\mathrm E X_i}{nc}\right)^n\le1
+\end{equation}
+under the null. When $\sum_i x_i>0$ and $B>0$, choose $t_i=a_i+\min(d_i,c_\star)$ and $c=c_\star$. These choices obey $\sum_i t_i=-B+F(c_\star)=0$ and $t_i-a_i\le c_\star$. For a gap at most $c_\star$, $t_i=x_i$ and the factor at $z$ is one. Otherwise it is $1+(d_i-c_\star)/c_\star=d_i/c_\star$. Thus at the prespecified vector
+\[
+ E(z)=\prod_i\left(1+\frac{d_i-\min(d_i,c_\star)}{c_\star}\right)
+     =\prod_i\frac{\max(d_i,c_\star)}{c_\star}
+     =\prod_i p_i^{-1}=M^{-1}.
+\]
+Under the attaining null, switching any work with $p_i<1$ to its minimum makes its factor zero. Hence all of the expected value comes from $z$, giving $M E(z)=1$. A different vector can require different targets. Selecting them after seeing the outcomes gives no valid test. With targets chosen beforehand, Markov's inequality gives $\Pr(E\ge80)\le1/80$.
+
+\paragraph{Scale of the obstruction.}
+Suppose each of six works can have excess $+1$ or $-1$ and all six observed values are $+1$. Then $B=6$, every gap is two and $6c_\star=6$. The maximising law uses six independent fair coins. The observed vector has mass $1/64$, above $1/80$. Even the best pointwise rule can declare on it with probability at most $64/80$. Copying each result twelve times leaves that probability unchanged. We next construct examples using actual fitted forecast tables and unequal losses.

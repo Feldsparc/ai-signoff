@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Cite the relevant working paper by title and the software by version. Feldsparc maintains this distribution."
+type: software
+title: "AI Sign-Off: Replication materials for What Does an AI Sign-Off Certify? and Testing Forecast Gains in Clustered AI Review Loops"
+authors:
+  - name: "Feldsparc"
+version: "1.0.0"
+repository-code: "https://github.com/Feldsparc/ai-signoff"
+license: MIT

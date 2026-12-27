@@ -1,0 +1,93 @@
+\clearpage
+\begingroup\renewcommand{\arraystretch}{1.0}
+\section{Evidence for two different questions}
+
+\subsection{Which approval can be matched to a version?}
+
+We require a whole-change decision and identical tree identifiers on the decision and test. For each reviewed run we enumerated every structured field of the final event, session, summary and test record, including nested fields.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Records & All & \textsc{Approve} & \textsc{Revise}\\
+\midrule
+Last completed decision linked to a tested run & 158 & 150 & 8\\
+Session summary present & 157 & 150 & 7\\
+Explicit nonempty scope & 0 & 0 & 0\\
+Paired reviewed and tested tree identifiers & 0 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The 158 workspace path tokens distinguish runs. The corpus identifier and software pin each have one value across all runs. Neither field binds a decision to file contents. The 150 approving sessions all have a null scope field. This is missing evidence, even if a reviewer in fact read the entire change. The number of approvals verified for the version-specific question is zero. The corresponding defect rate is undefined. The reported $23/150$ refers to the separate run-level question.
+
+\subsection{Which simulated works enter the development comparison?}
+
+Each row below comes from one reference simulation with the listed seed. Fit on 23 calibration works, then exclude every work with a calibration identifier from evaluation. Each of the 58 remaining works contributes six settings under each of two standards, giving 696 scheduled loops. Only initial blocks enter the scored column. The clear column further requires all starting defects to be clear, including an empty set.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrr rrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Loops} & \multicolumn{4}{c}{Jackknife lower limit in nats per loop}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-7}
+Seed & Scored & Clear & Pooled & Equal difficulty & Restrict & Refit\\
+\midrule
+0 & 516 & 332 & $0.0939$ & $0.0693$ & $-0.0051$ & $0.0138$ \\
+1 & 533 & 413 & $0.1367$ & $0.0574$ & $0.0161$ & $0.0044$ \\
+2 & 530 & 445 & $0.1025$ & $0.1109$ & $0.0349$ & $0.0321$ \\
+3 & 532 & 368 & $-0.0035$ & $0.0551$ & $-0.0507$ & $-0.0507$ \\
+4 & 539 & 411 & $0.0674$ & $0.0176$ & $-0.0328$ & $-0.0134$ \\
+5 & 519 & 423 & $0.0927$ & $0.0962$ & $0.0239$ & $0.0202$ \\
+6 & 523 & 417 & $0.1022$ & $0.0329$ & $-0.0021$ & $0.0377$ \\
+7 & 507 & 424 & $0.1077$ & $0.0763$ & $0.0388$ & $0.0475$ \\
+8 & 524 & 357 & $0.0659$ & $0.0795$ & $0.0053$ & $0.0053$ \\
+9 & 509 & 395 & $0.1000$ & $0.1454$ & $0.0494$ & $0.0432$ \\
+10 & 516 & 386 & $0.0979$ & $0.0517$ & $-0.0049$ & $0.0081$ \\
+11 & 505 & 449 & $0.0895$ & $0.0298$ & $0.0164$ & $0.0267$ \\
+12 & 530 & 439 & $0.0946$ & $0.0324$ & $-0.0250$ & $-0.0252$ \\
+13 & 529 & 427 & $0.0792$ & $-0.0368$ & $-0.0631$ & $-0.0281$ \\
+14 & 524 & 433 & $0.0587$ & $0.0626$ & $0.0249$ & $0.0249$ \\
+15 & 516 & 365 & $0.0364$ & $0.0414$ & $-0.0484$ & $-0.0228$ \\
+\midrule
+\multicolumn{3}{l}{Limits above 0.01} & 15 & 15 & 7 & 8\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first two comparisons use all scored loops. Restrict keeps the equal-difficulty forecasts and changes only eligibility. Refit estimates detection on clear defects as well. Eight rows pass the original joint rule using pooled, equal difficulty and refit. The earlier conservative product passes none. Seed 3 has 532 scored loops here. Restoring the 23 calibration works to evaluation gives the separate 701-loop example. These 16 draws do not count towards the 32-panel screen.
+\endgroup
+
+\clearpage
+\section{What would make a version audit possible?}
+
+\paragraph{Why the historical records cannot answer it.}
+Consider the observed variables alone, a last approval in a run and a failed keyed test on its final workspace. In one possible history the reviewer approved that workspace with the defect present. In another the approved version passed the test and an edit reintroduced the defect. These histories have the same two observations. Even fixing the version would leave another ambiguity if the decision addressed only a specific issue. This is an identification argument for the two recorded variables. It does not assert that either edit history occurred. We withhold any judgement about the integrity of a particular approved version.
+
+\paragraph{Prospective recording procedure.}
+Supply the reviewer a frozen input and preserve the actual file map. At decision time record the run, decision identifier, explicit scope, verdict and the map to which the decision applies. At testing, independently capture the input before the tests can write files. Bind the result to that input with the same run and decision identifiers. Keep a separate pair of records for each decision. Store later versions separately. The reference implementation preserves relative paths, file bytes and executable flags in canonical order with a tree digest. It accepts only plain-file inputs. A pair must match on both identifiers and the complete file map, and the decision must approve the whole change.
+
+The recorder must supply complete, stable inputs and preserve them independently. A digest cannot prove what a reviewer read or that the tests are valid. A synthetic check recovers both possible outcomes on identical inputs. It rejects eight cases varying the run, decision, file set, executable bit, bytes, stated scope (missing or partial) or verdict. This is a check of a prospective record format. It adds no observations to the preceding tables.
+
+\subsection{Reconstructing the development draws}
+
+A seed indexes an entire synthetic panel. Each call to the reference generator starts a new pseudorandom stream for that seed, draws work and unit traits, simulates calibration reviews and generates subsequent loops. A name such as a material followed by an index identifies a position within a draw. The same name in a second draw represents a new simulated work. The accompanying work map therefore uses both seed and name as its key.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Material & Calibration works & New works & Scheduled in holdout\\
+\midrule
+Functions & 6 & 18 & 216\\
+Patches & 5 & 5 & 60\\
+Mathematics & 6 & 24 & 288\\
+Protocols & 6 & 11 & 132\\
+\midrule
+Total per seed & 23 & 58 & 696\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+On each seed, fit from the calibration reviews and keep only new works for evaluation. The two scored standards use the same work identifiers in all comparisons. An additional purpose standard on 47 new works produces 282 other loops. Strong first looks there can inform which defects are clear, but those loops contribute no forecast scores. Of 696 scheduled assignments on seed 3, 532 blocked initially and 368 also met the clear condition. Adding back the 169 blocks on calibration works, with each such work omitted from its own fit, gives 701. Reusing a development seed for this illustration supplies no independent confirmation.

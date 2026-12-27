@@ -1,0 +1,38 @@
+\section{Which comparison fails, and what did the forecast learn?}
+
+\paragraph{Holding out all calibration works.}
+A separate diagnostic used the original 16 development seeds (0 to 15) and just the 58 new works per seed. These differ from the 32 complete reference panels. The original jackknife passed all three comparisons in eight runs. The pooled and unrestricted equal-difficulty comparisons each passed on 15 runs. The clear comparison failed on all eight failed panels, six times alone. The latter comparison changed both eligibility and the fitted model.
+
+We varied one decision at a time on these same records. Keeping the equal-difficulty forecasts fixed and restricting evaluation to clear or initially clean works reduced passes from 15 to seven. Refitting detection on clear defects increased the count to eight. Refitting added seeds 0 and 6 and lost seed 1. Restriction reduced 505--539 scored loops to 332--449 and changed their composition. This exercise describes sensitivity of a rejected decision rule.
+
+The original conservative product gave zero joint passes on these 16 draws. With $B=\log(1+19\cdot544)+0.01$, the factors are $1+X_i/(12B)$. A product of 80 requires mean excess per \emph{planned} loop of at least $B(80^{1/58}-1)=0.7262$ by the arithmetic--geometric mean inequality. The largest of the sixteen minimum log products was 0.5413, against $\log 80=4.3820$. These bounds motivate the fitted losses used above.
+
+\paragraph{Timing and the residual count.}
+For an ending time $T$ and count $L$, the joint gain is
+\[
+ \log\frac{P(T,L)}{Q(T,L)}=\log\frac{P(T)}{Q(T)}
+    +\log\frac{P(L\mid T)}{Q(L\mid T)}.
+\]
+If an early ending occurs with probability 0.8, correctly predicting 0.8 instead of 0.5 gains $0.8\log(1.6)+0.2\log(0.4)=0.193$ nats in expectation even if both count forecasts coincide.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Mean log gains on the 16 held-out panels. Loops receive equal weight within a panel, then panels receive equal weight. The last column scores any defect conditional on approval by round eight, among scored loops that were eventually approved.}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Rival & Joint & Time & Count given time & Any given approval\\
+\midrule
+Pooled & .1374 & .1066 & .0308 & .0170\\
+Equal difficulty & .1525 & .0404 & .1121 & .0581\\
+Clear subset, refitted & .0841 & .0310 & .0531 & .0191\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Against pooling, 77.6\% of the mean joint gain came from timing ($0.106617/0.137422$). Against equal difficulty, 0.1121 of 0.1525 came from the count. For the post-hoc binary score we divide the probability of approval with a positive count by that of approval, summing rounds 2 to 8 in each smoothed table. This excludes first-round approvals.
+
+\paragraph{Conclusion and scope.}
+Additional reviews of one work can share the same rare loss. A new design needs justified constraints on feasible endings or more independent works, explicit handling of outages, shared grading and missing data, and fresh checks of error and power. These synthetic results leave all three procedures exploratory. Collection remains stopped.
+
+\paragraph{Credit.}
+Independent reviews supplied the repair-only laws, holdout diagnostics and randomisation checks. We reconstructed them, separated eligibility from refitting and decomposed the scores. Claude and Codex contributed to design, calculations and drafting. Automated review included Google Gemma. The companion audit shares the study design and reuses public Cross-Review Bench observations from work on reviewer selection. All forecast results here use synthetic records.

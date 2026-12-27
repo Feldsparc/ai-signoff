@@ -1,0 +1,108 @@
+\section{Do standalone misses predict what survives repair?}
+\label{sec:public}
+
+Cross-Review Bench \citep{le2026} lets us follow the same keyed defect across two separate tasks. In Track A a reviewer inspects the original change. In Track C a coding agent attempts a repair, with a separate reviewer or under the self-review instruction, and hidden tests score the result. The tracks use different instructions and tools. We use only the public records in release 1.0.0. The analysis is exploratory. We had already seen the marginal rates and the concentration of remaining defects before specifying this comparison.
+
+\subsection{Two kinds of predictability}
+A defect could persist because \emph{most} reviewers miss it, or because it particularly eludes the reviewer assigned to the repair. A third possibility is that the same features make a defect hard both to see and to repair. To distinguish the predictive signals we use already labelled defects. A team facing an unknown bug would not have these inputs.
+
+The standalone extract contains 827 readable reviews of 96 changes, including 69 changes with 85 known defects. Of 224 standalone approvals, 48 concerned a change with a keyed defect and 34 listed a finding. Detecting a problem, stating a finding and blocking the change are different events. These reviews concern a different collection and stage of work. Comparing 48/224 to 23/150 cannot identify the effect of repair. We exclude defects added to the key solely because a reviewer found them. After one review missed a keyed defect, another review by the same system found it in about 27\%, 5\% and 10\% of cases for Claude Code, Codex and Antigravity respectively. A different system found about 28\%, 38\% and 58\%. These are averages over ordered pairs, with contributions to the numerator and denominator averaged within each change first. Availability and starting detection rates differ across systems. These comparisons motivate the question of transfer to repair.
+
+We linked the records by change and planted defect identifier. All 214 scored public repair runs across 28 changes in nine projects had standalone observations for all three systems. Of the 84 change--system combinations, 81 had three readable reviews and three had two. The 28 changes contain just 39 distinct planted defects. In 158 repairs with a separate reviewer there were 217 opportunities to fix one of these defects, of which 28 remained. In the 56 self-review controls, eight of 78 remained. The units in these denominators recur. Six defects accounted for 23 of the 28 residual instances in reviewed runs.
+
+\input{repeats}
+
+\subsection{Prediction on a held-out change}
+For each defect, let $m_r$ be the fraction of readable standalone reviews by system $r$ that missed it. Write $\bar m$ for the equally weighted mean across the three systems. We fit logistic models of whether the defect remained after repair. Model A uses the fixer, assigned reviewer and a numeric count of keyed defects on the change. B adds $\bar m$. C adds $m_r-\bar m$ for the assigned reviewer. The mean includes $r$ in both B and C. A already includes reviewer identity. The increment C over B isolates the assigned system's relative miss rate under this coding.
+
+We use full sets of indicators for the fixer and the reviewer, a free intercept and a penalty of half the sum of the squared nonintercept coefficients added to the summed negative log likelihood. Each forecast excludes every repair on the target change from fitting. Only the standalone records on that change supply detection features. For the self-review controls we fit A and B anew. Table~\ref{tab:transfer} reports differences in mean natural log probability of the actual binary outcome, with positive values favouring the richer model.
+
+\begin{table}[htbp]
+\centering
+\caption{Predicting residual defects from standalone misses. Each column reports a gain in nats. Deleting a change removes it from both training and evaluation, then repeats all fits.}
+\label{tab:transfer}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Separate reviewer} & Self-review\\
+\cmidrule(lr){2-3}\cmidrule(l){4-4}
+Evaluation & Pooled B$-$A & Deviation C$-$B & Pooled B$-$A\\
+\midrule
+Held-out change, per opportunity & 0.0772 & 0.0084 & 0.0339\\
+Equal change weights & 0.0568 & 0.0086 & 0.0256\\
+Held-out project & 0.0738 & 0.0104 & 0.0318\\
+Penalty multiplied by 0.1 & 0.0988 & 0.0041 & 0.0730\\
+Penalty multiplied by 10 & 0.0162 & 0.0027 & 0.0051\\
+Smallest after deleting one change & 0.0539 & 0.0024 & 0.0204\\
+Largest after deleting one change & 0.0877 & 0.0142 & 0.0396\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+With a separate reviewer the mean log scores were $-0.4093$, $-0.3321$ and $-0.3237$. Most of the gain came from pooled difficulty. Its persistence in the self-review controls is consistent with difficulty of repair itself. The size of the gain depends on regularisation. Deletion ranges measure sensitivity to individual changes and carry no confidence interpretation.
+
+\paragraph{Where the signal comes from.}
+A post-hoc count shows the concentration hidden by the averages. The group distinctions below are descriptive. They were chosen after the model fits.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Standalone result & Unique defects & Separate reviewer & Self-review\\
+\midrule
+Every readable look detected it & 33 & 9/183 & 2/66\\
+At least one look missed it & 6 & 19/34 & 6/12\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Just six defects on six different changes supply all variation away from a zero miss rate. Across repairs with a separate reviewer, these six account for 19 of the 28 residual instances. The six defined by standalone misses need not coincide with the six defined by frequent survival. Within 15 repairs with a separate reviewer that fixed some defects and left others, the remaining defects always had a higher average standalone miss rate than those fixed in the same repair. Those 15 comparisons came from just five changes. Among six self-review controls with mixed outcomes, five differences had the same direction and one was tied. A property of the defect can therefore help predict survival even in the self-review controls.
+
+\paragraph{Holding defect and fixer fixed.}
+Of 78 defect--fixer pairs, 61 had repair outcomes under all three assigned reviewers. Only ten triplets on seven changes differed in outcome. Within those ten, the standalone miss rate averaged 0.45 higher for assignments that left the defect than for assignments that fixed it, giving each triplet equal weight. Six differences were positive, three zero and one negative. This comparison selects disagreements and the effective sample is small. It cannot identify the effect of swapping reviewers. Neither comparative log scores nor triplets establish that a reviewer caused a defect to survive.
+
+\paragraph{What changes with the coding?}
+A binary indicator of any standalone miss on the particular defect gave a larger improvement than either B or C at the specified penalty. This post-hoc difference reverses at one tenth the penalty (Table~\ref{tab:encoding}). The comparison is also sensitive to the scale of the individual miss predictors. Let $m_{-r}$ be the mean of the other two rates. The pair $(m_{-r},m_r)$ spans the same linear predictors as $(\bar m,m_r-\bar m)$, since $3\bar m=2m_{-r}+m_r$. A unit penalty on each coefficient changes under this transformation. At the original penalty the difference between those two gains was 0.01728, larger than C's increment of 0.00843 over B.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Gain over A in nats per held-out opportunity. The penalty multiplies half the sum of squared slopes. The indicator and the last two rows were checked after inspecting the main results.}
+\label{tab:encoding}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{Separate reviewer, by penalty} & Self-review\\
+\cmidrule(lr){2-4}
+Added predictors & 0.1 & 1 & 10 & 1\\
+\midrule
+B, pooled rate & .09877 & .07718 & .01624 & .03388\\
+C, pooled rate and deviation & .10288 & .08561 & .01891 & ---\\
+Any miss on this defect & .09536 & .10170 & .05314 & .06934\\
+Mean of the other two & .04376 & .03853 & .00935 & ---\\
+Other two and assigned rate & .09909 & .10288 & .03788 & ---\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Removing every pair of the six changes with standalone misses and refitting gave 15 overlapping comparisons. B improved on A by 0.03447 to 0.07158 nats in these subsets. C minus B ranged from $-0.00156$ to $0.02067$ and was negative in three. This sensitivity precludes a stable ranking of reviewer-specific predictors here.
+
+\subsection{Did the standalone reviews finish before repair?}
+
+We compared the recorded completion times of the 249 readable standalone reviews on these changes with the start and end of each repair. In 11 of 214 runs on four changes, six looks had finished at the start and three Antigravity looks finished after the repair ended. Seven of these runs had a separate reviewer and ended in approval. Four were self-review controls. When we used only looks completed before the start, the indicator of a miss by any system was unchanged for every defect. For those 11 runs one system's rate was unavailable at the start.
+
+We therefore repeated the fits after removing these 11 runs from training and evaluation (Table~\ref{tab:clock}). All 28 changes remained. Among the 143 approvals with complete earlier reviews, the split in Figure~\ref{fig:groups} became 16/26 versus 6/117, a gap of 56.4 percentage points. We retain the full archive as the main comparison. Both fits are retrospective. The timestamps date review runs, and establish neither when their labels were available nor how a prospective system would perform.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Gains in nats per keyed defect within a repair, holding out changes at unit penalty. Earlier requires every readable standalone review of that change to have finished before the repair began. Any adds the binary miss indicator to A.}
+\label{tab:clock}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Instruction & Looks & Runs & Targets & B$-$A & C$-$B & Any$-$A\\
+\midrule
+Separate reviewer & All & 158 & 217 & .07718 & .00843 & .10170\\
+ & Earlier & 151 & 206 & .07404 & .00568 & .09792\\
+Self-review & All & 56 & 78 & .03388 & --- & .06934\\
+ & Earlier & 52 & 71 & .03819 & --- & .07609\\
+\bottomrule
+\end{tabular}
+\end{table}

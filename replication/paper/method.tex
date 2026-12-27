@@ -1,0 +1,91 @@
+\section{A proposed experiment with observable approvals}
+\label{sec:method}
+
+The proposed study follows the initial verdict, revisions, final verdict and truth labels separately. Screening and exploratory trials informed the design. The future tense below describes the stopped proposal. The companion methods paper reports the simulations.
+
+\subsection{Works whose defects are known}
+
+\begin{table}[t]
+\centering\small
+\caption{Materials. A defective work holds the number of defects shown. A correct work holds none.}
+\label{tab:materials}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lll>{\raggedright\arraybackslash}p{4.1cm}>{\raggedright\arraybackslash}p{3.4cm}@{}}
+\toprule
+Material & Units & Defects & Source of the units & How truth is known \\
+\midrule
+Functions & 8 functions & 2 natural, 1 planted & Solutions that models wrote for HumanEval+ and MBPP+ tasks & Hidden tests \\
+Patches & 4 changes & 2 natural & Changes to Django and SymPy by AI agents or the maintainers & The tests that the benchmark names \\
+Solutions & 4 solutions & 2 natural & Solutions that other vendors' models wrote for research questions & The published answer \\
+Protocols & 67 statements & 6 planted & Statements generated from the parameters of a clinical trial & Compared with the parameters \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:materials} lists four materials. Functions come from HumanEval and MBPP \citep{chen2021,austin2021} with the extended tests and model solutions of EvalPlus \citep{liu2023}. A patch is a real change to one function of Django or SymPy, shown with the request that led to it and the function before and after. The changes come from public submissions of coding agents to SWE-bench Verified \citep{jimenez2023} and from the maintainers. A solution answers a question from ArXivMath \citep{dekoninck2026}, a collection of research questions with one final answer each. No tested vendor wrote a solution, and the published answers decide which ones are wrong. The questions are ones that published attempts of at least two vendors had solved, tested vendors among them. A natural defect was made by a model that tried to solve the task. A planted defect is one change to a correct solution. A defect in a protocol always contradicts other statements, so that a reader can find it by comparing.
+
+Tasks can be wrong or vague, too. Models from the audit panels read every function beside its reference and every question beside its published answer and the abstract of its paper. We checked each flaw that they reported. 87 docstrings then got a sentence, an example or a condition that they lacked, 48 questions got a note, and five were dropped during the screening of the keys and questions. Changes that maintainers accept can be wrong as well. We searched the later history of both projects for repairs, and the audit panels read the maintainers' changes beside their requests. Of 117 candidate tasks we retained 44. Section~\ref{sec:disclosure} explains the 73 exclusions.
+
+A passing test suite can leave some intended behaviour unspecified. Blind panels of three models from three vendors therefore guard the labels of code.
+\begin{description}
+\item[Before the study.] A defective function was used only if all three members preferred the output of the reference, without knowing which output it was. A defective patch was used only if all three said that the failing test shows a defect that a reader of the request and the old code could have seen. Of 92 failing versions, 60 passed this check, and 22 of these belong to tasks that we kept. An agent's patch counted as correct only if it passed the tests that the benchmark names and no member found a blocking defect. This held for 113 of 181 versions. We also showed one accepted version of every function to three strong reviewers, ran every objection, and dropped the tasks in which one held.
+\item[Planned grading.] We will run every blocker against a function on the version that it is raised against. If the function passes the hidden tests and the reviewer asks for another output, the panel decides between the two, without knowing which was which. When all three members side with the reviewer, the input joins the tests, and every version of that function in the same work is graded again. A lost review could have hidden such an objection. So the same reviewer gets a fresh look for grading alone if allowed. A version that stayed unread counts as defective in the second run of the tests. For patches the panel reads the objections themselves. A revised patch that fails one or two tests stays defective unless two members say that these only check a detail. With more failing tests, or with failures that the panel had already judged before the study, it stays defective without a vote. Hidden tests decide only on ordinary inputs whose types the task shows. A solution is wrong if its final answer is not the published one. When an author writes an answer that our program cannot match, two members must say that it means the same. A revised solution with two different boxed answers is discarded. The panel never sees an answer that the publishers of the questions already marked as wrong or right. The tests below need independent works. So in the first of their two runs no verdict passes from one work to another.
+\item[Planned audit.] The investigator proposed to inspect every new final answer, every objection to a function or a change that no run and no panel had settled, what came back of every lost review of a function or a change, and 100 revised functions and patches that strong reviewers had signed, without seeing the label, and report which labels were wrong (Section~\ref{sec:disclosure}).
+\end{description}
+
+\subsection{Reviewers, authors and standards}
+
+\begin{table}[tbp]
+\centering\small
+\caption{Settings specified in the proposed protocol. The two effort levels are medium and low respectively. These identifiers do not describe the benchmark systems.}
+\label{tab:settings}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Provider & Strong reviewer and author & Light reviewer\\
+\midrule
+Anthropic & {claude-opus-5-5} & {claude-haiku-5-5}\\
+OpenAI & {gpt-6.3-astra} & {gpt-6.1-terra}\\
+Google & {gemini-4-neon} & {gemini-helium}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We specify two settings from each of three providers. Strong means a large model at medium effort, light a small model at low effort (Table~\ref{tab:settings}). The three strong settings also act as authors, one author per work. Only the Anthropic and OpenAI strong settings revise solutions in mathematics.
+
+A reviewer sees the whole work, a standard and a reply format. It answers \textsc{approve}, or \textsc{block} with a list of defects. Each entry names a unit and, depending on the material, an input that fails, the correct value or the statement in conflict. The author sees the work, the standard and the list. It rewrites units or declines a blocker with a reason. Only units on the list may change. A new function keeps its name and its parameters and may not change what the other functions of the module mean, and in a statement of a protocol only the numbers may change, with extra decimals where needed, so that a program can read off what every version says. A \emph{fresh} reviewer sees nothing but the current version. An \emph{informed} one also sees all earlier rounds. No model can use tools. (One client also offers its model a way to list background tasks, of which there are none.) Each call requires an isolated new process in an empty workspace. Broken loops stay broken.
+
+The standard says what counts as a blocking defect. We use three, and each adds one thing to the one before. For functions, the \emph{open} standard reads: ``A blocking defect is a defect that is serious enough that the module should not be released.'' The \emph{purpose} standard puts three sentences before these words that say what the module is for: ordinary legal inputs, with texts of at most 100 characters, collections of at most 100 items, lists whose items are of one kind, and no object that is passed twice. The \emph{closed} standard keeps these sentences and adds a rule. The rule lists what blocks, such as a wrong result for an ordinary input, and what does not, such as style or speed. The other materials have standards of the same kind. For solutions the purpose is that only the final answers will be used. The closed standard adds that a wrong final answer blocks and that gaps in the argument do not. A unit that counts as correct in this study does what the stated purpose asks. Under the open standard the reviewer does not know that purpose, so it can object to a correct unit and still be right in its own terms.
+
+\subsection{Five studies}
+
+\begin{description}
+\item[1. Calibration.] 23 works, three defective and three correct of each material, but only two correct ones of patches. Each reviewer reviews each work three times under the open and the closed standard (828 reviews). After the first review the author revises once.
+\item[2. Loops.] 58 new works, 44 defective and 14 correct. Every reviewer meets these and the 23 calibration works under open and closed standards (696 and 276 loops). A loop ends at approval or after eight reviews. On new works, all materials except protocols also get the purpose standard (282 loops). Informed reviewers repeat the new functions and patches under the open standard (138 loops).
+\item[3. Second looks.] A \emph{survivor} is a defect of the starting work that is still there at approval, unchanged and never named in that loop. Each version with a survivor that was approved under the open or the closed standard goes twice more to the same reviewer and once to each of the other two vendors' reviewers of its tier.
+\item[4. Size.] 26 correct modules of 8 functions, 10 correct sets of 4 patches and 26 sets of 4 solutions with the right final answer, whole and cut into four quarters, under the open standard. One reviewer's five fresh reviews of a whole and its quarters form a set (372 sets). Most of the functions and patches, joined to 8 modules of 24 functions and 2 sets of 16 patches, are read once more by every reviewer (60 reviews). They describe larger works and belong to no test.
+\item[5. Defects that only the tests see.] Four sets of four patches. One patch of each fails a test, but the panel did not agree that the request shows the defect. Every reviewer looks three times under the closed standard (72 reviews).
+\end{description}
+
+\subsection{Forecasts}
+
+The calibration gives, for each reviewer, material and standard, the average chance that a defective unit is named and the average chance that a correct one is, together with the spread of these chances between units (a Beta distribution). It also gives three rates of the author: how often a named defect is repaired, how often a false objection leads to a rewrite, and how often such a rewrite breaks the unit. Appendix~\ref{app:forecast} derives the joint forecast of approval round and defects left under this model. Where a reviewer has few data, its rates lean on those of the other reviewers. All fits must be recorded before the loops start. For new works we use the entire calibration sample. For each reused work we omit all its calibration reviews when fitting its forecast.
+
+A forecast is made when the first review of a loop has blocked. It is told the reviewer, the standard, the number of units and how many of them the review named. It is not told how many defects there are. It assumes that half of all works have none, and that any number up to half of the units (rounded up, at most ten) is equally likely otherwise. Three rivals are fitted to the same reviews. \emph{Pooled} averages the rates over the three reviewers of a tier. \emph{Alike} makes every defect as easy to find as any other. Both are told the same as our forecast. \emph{States} knows only whether a work is clean as a whole and uses four rates per reviewer, as \citet{wu2026} do. It has no units and cannot use the number of units named, so our forecast meets it without that number. This follow-up asks whether modelling individual units adds predictive information when both models know that the first review blocked and neither knows how many units it named. Each of those four rates uses two added successes and two added failures in its own cell. For scoring, each forecast spreads 5\% of its probability uniformly over its outcome table.
+
+\subsection{Primary tests}
+
+The original design takes the starting work as its sampling unit. H1, H2 and H4 share a one-sided 3.75\% by Holm's rule. At each step divide this amount by the number of these tests still open. H3 receives 1.25\% separately. A comparison against the four-rate model is tested at that level only after H3 passes. This allocation describes a nominal target. The forecast test can exceed its share of the error budget.
+Each claim must hold under two readings. The first uses evidence within each work. The second propagates confirmed defects across works, accepts unresolved objections with no opposing votes, and counts module failures and unread functions or patches against the claim. For lost replies we use the least favourable contribution to each contrast. For a lost first review in H3 we cover every count from zero to all units and all later ends. These bounds address missing outcomes \citep{horowitz2000,imbens2004}. They do not validate an interval over a sample of works. If a vendor's filter turns away ten prompts of one model, all primary claims remain undecided.
+
+H1, H2 and H4 use products of nonnegative bets over independent works \citep{waudbysmith2024}. At one-sided level $\alpha$, a product of at least $1/\alpha$ rules out the tested null, subject to the assumptions in the appendix. For H2 this treats the estimated first-look benchmark as fixed. H3 uses a stratified jackknife including works with no scored loop. The methods paper examines a separate conditional test.
+
+\begin{description}
+\item[H1. What a strong approval leaves.] For each approval with $D>0$ starting defects and $e$ defects at approval, including new ones, score $\min(1,e/D)$. Average the scores within each work and then over works with an approval. Require an upper limit below 20\% for functions, patches and protocols combined, and evidence of a strictly larger fraction in mathematics. For initially clean works require an upper limit below 20\% for the mean share of approvals covering any defect. Up to 33, 23 and 25 works respectively can contribute. Report uncapped means and material-specific results alongside these claims.
+\item[H2. Misses last.] For each work we take the share of the survivors that a second look by the same light reviewer finds, and the share to expect from that reviewer's first looks at other works. On average over works the first must be less than 0.8 of the second, for all defects and again for \emph{clear} ones, which strong reviewers named in at least half of their first looks. A unit that we wrongly call defective is hardly ever clear. The expected share is itself an estimate, which the original argument does not cover. To distinguish persistent difficulty of a unit from that of a whole work, compare repeated looks on unchanged texts, conditioning on the number each look named and estimating odds between kinds from single looks on other works.
+\item[H3. Forecast.] The claim compares forecasts and does not say how good they are in absolute terms. Our forecast must give the pair (round of approval, defects left) a higher log probability per loop than \emph{pooled} and \emph{alike}, by more than 0.01. Against \emph{alike} it must do so a second time with clear defects only. The chances of detection are then fitted to those alone, and the forecasts are compared on the works whose defects are all clear or that have none. The separate follow-up uses the same margin against \emph{states}, reducing the defect count to whether any defect remains.
+\item[H4. Size.] The two indices have reference values 0 and 1 under the conditions in Section~\ref{sec:targets}. The first compares how often a whole is approved with how often its quarters are. The second is the share of a work's false objections that fall on the whole and not on the quarters, averaged over works. The proposed reference shares are one half and one fifth. Every work counts the same here, so the index does not say how the mean number of objections grows. We report that beside it. Both indices must lie within $\pm 0.5$. A review approves when its verdict is \textsc{approve}. A work in which a unit turns out to be defective leaves the test with all its sets.
+\end{description}
+
+What the three standards do is estimated without a claim in advance. The two steps from open to purpose and from purpose to closed compare the same works, reviewers and authors.
+
+\paragraph{Design check.} We held one synthetic calibration fit fixed and constructed four independent works with one scored loop each. All other loops approved immediately. We enumerated the $3^4$ possible combinations of three endings. Two required expected gains were negative, yet the proposed H3 rule passed with probability $108/625$ (17.28\%). In the nine-work construction, first reviews can vary across draws. The observed branch has 701 scored loops and gives a lower bound of 4.30\% on the false pass probability. Each example tests the statistical rule conditional on a fixed fit. It does not estimate how often real reviews will give sparse scores. H3 requires a revised design.

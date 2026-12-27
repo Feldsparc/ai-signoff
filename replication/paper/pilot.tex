@@ -1,0 +1,28 @@
+\section{The pilot and the selection of materials}
+\label{sec:disclosure}
+
+Two collections of six patches each began with three defects. Six reviewer settings reviewed them under two standards in fresh context. Six additional loops exposed the prior conversation and are excluded here. Initial labels used hidden tests and model-panel judgements. We treat them as provisional. Table~\ref{tab:pilot} counts events in the recorded pilot only.
+
+\begin{table}[htbp]\centering\small
+\caption{Two starting works, twelve fresh loops per tier. The same works recur in both tiers.}
+\label{tab:pilot}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Settings & Clean approval & Defective approval & Clean at cap & Defective at cap & Broken\\
+\midrule
+Three larger &11&0&0&1&0\\
+Three smaller &6&6&0&0&0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Of the six defective approvals in the smaller settings, four came from one setting, two from another and none from the third. The larger settings approved 11/12, with zero residuals among those eleven. The smaller ones approved 12/12, with six residual-bearing approvals. Two works cannot support a ranking.
+
+\paragraph{Who decided.}
+The design investigator was Claude. Models from OpenAI, Google and Anthropic supplied independent reports and panel judgements. Hidden and project tests supplied executable checks. The investigator assessed the reports, inspected 21 exceptional mathematics answers and 43 pilot answers, and decided which maintainers' changes to exclude. There were no human annotators in these study judgements. This differs from the later independent review of the papers. Codex reproduced the aggregate tables and numerical tests in this revision. We have not independently relabelled the pilot.
+
+\paragraph{Patch exclusions.}
+Of 117 candidate tasks, the selection ledger attributes 62 exclusions to the audit, nine to subsequent repairs or reversions in project history, one to a reviewer objection and one to a missing historical change. This leaves 44. The first 72 include ordinary-use defects, incomplete fixes and unresolved doubts. These decisions are judgements. Each has a task-level rationale in the selection ledger. Retain a report if the behaviour is reproducible in plausible use and introduced by the change or covered by the request. Disregard unrelated pre-existing faults, requested behaviour, contrived cases, style and speed alone. Exclude a task in doubt. These screens can select an unusually narrow class of changes.
+
+\paragraph{Timing and model substitutions.}
+After the 23 December rehearsal and separate mathematics pilot, the investigator reversed the mathematics prediction and moved the proposed upper bound for other defective starts from 15\% to 20\%. These revisions predated any confirmatory observations. The historical version 6 freeze predates this design and does not certify it. Each stored nontechnical client call counts once under the model requested. We flag a substitution if the client reports another model participating. The records from 21--23 December 2026 (UTC) show no fallback among the 221 Opus 5.5 (23 December) and 431 Haiku 5.5 (21--23 December) calls in the final settings. The earlier Sonnet 5.6 setting (21--23 December) had 27 substitutions in 1,246 calls. The Opus 5.6 audit model had 41 in 108 mathematics calls on 23 December. The accompanying ledgers give counts by date, requested model and fallback flag, the disposition of each candidate patch, and deidentified pilot loops. They permit recounting without disclosing individual replies.

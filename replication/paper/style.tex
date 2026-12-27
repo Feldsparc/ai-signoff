@@ -1,0 +1,22 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm,top=24mm,bottom=25mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,array,graphicx,xcolor,enumitem}
+\usepackage[round,authoryear]{natbib}
+\definecolor{ink}{HTML}{132D41}
+\definecolor{sea}{HTML}{006762}
+\definecolor{rust}{HTML}{A03916}
+\usepackage[colorlinks,allcolors=sea,pdftitle={\papertitle},pdfauthor={}]{hyperref}
+\setlist[description]{leftmargin=1.2em,labelindent=0pt,itemsep=2pt,font=\normalfont\bfseries}
+\graphicspath{{generated/}}
+\setlength{\emergencystretch}{2em}
+\setlength{\bibsep}{4pt}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.7pt}
+\renewcommand{\arraystretch}{1.12}
+\makeatletter
+\def\ps@draft{\def\@oddhead{\small\rmfamily\color{sea}\papersection\hfill WORKING DRAFT\quad / \quad 27 DEC 2026}
+\def\@oddfoot{\small\color{ink}\rmfamily \papertitle\hfill\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{draft}

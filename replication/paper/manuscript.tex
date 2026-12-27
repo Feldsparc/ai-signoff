@@ -1,0 +1,20 @@
+\def\papertitle{What Does an AI Sign-Off Certify?}
+\def\papersection{AI SIGN-OFF}
+\input{style}
+\begin{document}
+\noindent{\rmfamily\bfseries\color{ink}\fontsize{24.88}{28}\selectfont \papertitle\par}
+\vspace{3pt}\noindent{\color{sea}\rule{\linewidth}{1.2pt}}\par
+\vspace{5pt}
+\begingroup\small\noindent\textbf{Abstract.}
+What do hidden tests find when an AI reviewer records an approval? We linked the latest completed reviewer verdict to the final hidden-test result for all 158 scored repairs with a separate reviewer in Cross-Review Bench v1.0.0. Of the 150 runs whose latest verdict was approval, 23 (15.3\%) retained a planted defect in the tested workspace. No approval has both explicit scope and matching tree identifiers, so the defect rate on approved versions remains unknown. Standalone reviews missed a defect on six of 28 changes. In all 17 affected approving runs on those six changes, the missed defect itself remained. Among 24 approvals on changes with multiple defects and a standalone miss, the missed defect remained in 15 of 24 opportunities and other defects in one of 33. A similar pattern appeared when the fixing agent was instructed to review its own work. These retrospective comparisons require known labels. We describe what an audit of the approved versions would need to record.\par\endgroup
+\input{opening}
+\input{verdicts}
+\input{archive}
+\input{model}
+\input{discussion}
+\clearpage
+\begingroup\small
+\bibliographystyle{plainnat}
+\bibliography{references,forecast_sources}
+\endgroup
+\end{document}

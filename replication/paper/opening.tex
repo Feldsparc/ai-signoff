@@ -1,0 +1,31 @@
+\section{Reading a sign-off}
+
+An approval can mean that a repair succeeded, that the remaining defect escaped notice, or that the reviewer was asked about something else. Even a correct review can precede an edit that changes the test outcome. An audit needs to connect the decision to its scope, the reviewed version and an independent check. We can recover the decision and test result for a public benchmark and ask how much turns on the missing link.
+
+\begin{table}[htbp]
+\centering
+\caption{Last completed verdict and final hidden tests in repairs with a separate reviewer. Each run counts once. A residual means at least one original keyed defect remained.}
+\label{tab:end}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Verdict & No residual & Any residual & Runs\\
+\midrule
+\textsc{Approve} & 127 & \textbf{23} & 150\\
+\textsc{Revise} & 4 & 4 & 8\\
+\midrule
+All & 131 & 27 & 158\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Of the 158 reviewed runs, 150 ended with approval. Our primary question is what the final tests found in those 150. For a team auditing the process from the start, the denominator is all 158 runs. The same 23 affected approvals enter both fractions,
+\[
+ \underbrace{23/158}_{\text{joint frequency }(14.6\%)}
+ =
+ \underbrace{150/158}_{\text{approval coverage }(94.9\%)}
+ \ \times\
+ \underbrace{23/150}_{\text{affected among approvals }(15.3\%)}.
+\]
+Approving less often can reduce the joint frequency even if approved runs fare no better. One approving run retained two defects, giving 24 defects in 23 runs. A final \textsc{revise} need not imply a time or round limit.
+
+Cross-Review Bench reports the fraction of planted defects fixed \citep{le2026}. Our analysis changes the unit to the run, reconstructs the verdict, then asks whether misses on unmodified versions help locate the repairs where bugs survive. The distinction matters when several defects share one decision. A repair can remove five of six defects and earn substantial credit for the work done, while still leaving the version defective.

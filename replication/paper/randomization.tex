@@ -1,0 +1,28 @@
+\subsection{Can randomisation reach the screen?}
+
+Fix the list of 32 observed panels. For panel $s$, let $M_s$ be the largest null mass of its exact ending vector across the three comparisons. Write $q_s=\min(1,1/(80M_s))$, with $q_s=1$ if no null can produce the observation. Let $N$ count declarations over the rule's internal random draws. Apply a rule specified before observing the outcomes to each panel separately. The random draws are independent of the records but may share randomness with each other. Validity is required for every allowed law of each panel. By the proposition, each indicator of a declaration on the observed record then has mean at most $q_s$. Consequently $\mathrm E N\le\sum_s q_s$ by linearity. No independence of the random draws is needed. Under the full model the clear comparison binds on 14 of the 16 obstructed panels.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Upper bounds on the same 32 records, rounded up. Blocked counts deterministic declarations ruled out. The last two columns bound $\Pr(N\ge26)$ for independent or arbitrarily dependent random draws. Each support retains the observed endings.}
+\label{tab:caps}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Alternative endings & Blocked & $\mathrm E N$ & Independent & Arbitrary\\
+\midrule
+Keep the initial count & 1 & 31.9645 & 100\% & 100\%\\
+Fix at most one named defect & 8 & 26.2785 & 79.352\% & 100\%\\
+Fix any subset of named defects & 13 & 22.2592 & 0.682\% & 31.937\%\\
+Local first edit, then no change & 13 & 22.2577 & 0.681\% & 31.937\%\\
+Restrict only the second round & 16 & 21.2812 & 0.160\% & 29.414\%\\
+Full score tables & 16 & 21.2264 & 0.149\% & 29.414\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For independent draws, couple each declaration to a separate uniform variable. Raising its threshold from the actual pass probability to the cap can only add successes. The resulting Poisson-binomial probabilities are the coefficients of $\prod_s(1-q_s+q_s z)$. Sum those of degrees 26 through 32. For arbitrary dependence, order the caps from largest to smallest. Discarding the first $m$ indices still requires at least $26-m$ successes among the rest. Markov's inequality gives the bound of \citet{ruger1978},
+\[
+ \Pr(N\ge26)\le\min\left\{1,\ \min_{0\le m<26}
+             \frac{\sum_{s=m+1}^{32}q_{(s)}}{26-m}\right\}.
+\]
+The expected count under the full model cannot reach 26 even with arbitrary dependence. The much smaller tail in the independent column depends on separate random draws. No single rule is guaranteed to attain all the caps. These are limits on decisions for a fixed list, with no sampling interpretation for future panels.

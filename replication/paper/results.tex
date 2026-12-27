@@ -1,0 +1,65 @@
+\section{Simulated studies}
+\label{sec:simulated}
+
+\subsection{What dependence costs}
+
+We used the schedule in Section~\ref{sec:method} with the observed pilot rates as simulation inputs. The reference generator draws persistent unit-specific reviewer traits, a shared component of difficulty across reviewers, work-level shifts and persistent propensities to repair. In the reference setting the beta concentrations for detecting defects and objecting to correct units are 0.6 and 0.4. Each draw recalibrates on 23 works and uses the full forecast tables for fresh loops on all 81 works. These simulations use complete outcomes and a single grading scheme. They test design feasibility. They cannot substitute for the two readings proposed for field data.
+
+For each original unit we combine independent standard normal variables. One is common across reviewers, one specific to a reviewer, and one specific to a reviewer--standard pair. Their variance shares are 0.75, 0.20 and 0.05. The normal cumulative distribution function converts their weighted sum, with square-root weights, to a percentile in the unit's beta distribution. A work shift with standard deviation 0.3 acts on the log odds of detection. A separate shift of the same scale acts on the log rate of objections to correct units, capped at 0.9. For each defect the author draws a persistent chance of repair when named. The beta concentration is 0.33345 and the means for functions, patches, mathematics and protocols are 0.9630, 0.9152, 0.7659 and 0.9369. For falsely flagged correct units the respective rewrite probabilities are 0.9683, 0.9625, 0.8564 and 0.2029. Conditional on a rewrite, the probabilities of new damage are 0.00125, 0.31875, 0.09118 and 0.00345. Changed units get new traits. The accompanying rate file gives unrounded inputs by material, setting and standard. This is a model of persistent errors. The standalone redetection analysis in the companion empirical paper shows why its quantitative calibration is uncertain.
+
+The design exercise specified the method, seeds and decision screen after exploratory work on earlier draws. It reserved 32 reference panels and eight each in three other settings. We required at least 26 joint reference passes to keep investigating the candidate as a primary rule. Meeting that screen would still require an error argument, tests with incomplete data and an independent check of the sampling assumptions. The reference seeds are the consecutive integers 271200 through 271231. The other settings use blocks of eight beginning at 271300, 271400 and 271500 in the order given below. These disjoint ranges separate the exercise from the earlier development draws. The reference panels had 655--729 scored loops each and 439--617 in the clear comparison.
+
+\begin{figure}[htbp]
+\centering
+\begingroup\small\rmfamily
+\newcommand{\bars}[2]{\textcolor{#1}{\rule{\dimexpr 5pt*#2\relax}{8pt}}}
+\begin{tabular}{@{}l@{\quad}l@{\quad}r@{}}
+\multicolumn{3}{@{}l}{\textbf{\color{ink}Reference panels meeting all three forecast comparisons}}\\[4pt]
+Shared smoothing bound & \bars{sea}{0} & 0/32\\
+Common stake, fitted bounds & \bars{sea}{9} & 9/32\\
+Centred stake, fitted bounds & \bars{sea}{13} & 13/32\\
+\textbf{Specified mixture} & \bars{sea}{13} & \textbf{13/32}\\[3pt]
+\midrule
+Unobstructed by point mass & \bars{ink}{16} & 16/32\\
+Screen to continue & \bars{rust}{26} & 26/32\\
+\end{tabular}
+\endgroup
+\caption{Keeping each work together. The first four rows are decisions on identical panels. The next row counts panels on which a deterministic declaration is still possible under the score-table model. No single test is guaranteed to succeed on all sixteen.}
+\label{fig:counts}
+\end{figure}
+
+The smoothing bound uses the same panel as the candidate. There are at most $8\cdot68=544$ outcomes. With a 5\% uniform component, a probability ratio cannot exceed $1+19\cdot544$. A common scale of $(\max_i k_i)[\log(1+19\cdot544)+0.01]$ therefore works for every comparison. Using the actual forecast tables improves on that bound (Figure~\ref{fig:counts}). The mixture passed against pooling on 27 panels and equal difficulty on 23, but on just 14 in the clear comparison. This last comparison gave the smallest e-value on 25 panels. Thirteen panels met all three criteria, and only one of these passed the four-rate follow-up.
+
+\paragraph{Applying the bound to a panel.}
+On each simulated panel we fix the first reviews, scan the allowed cells for the minima, and solve the threshold equation for each rival. The largest null mass across rivals gives a ceiling on declarations for that particular record. The simulation shows how often that ceiling constrains the candidate on this list. Validity of the ceiling follows from the proof independently of how the panels were generated.
+
+The earlier jackknife declared the joint claim on 26 panels. Ten of those declarations occurred on panels where a null law could put more than $1/80$ on the observation. Under the full score-table model, the obstruction rules out a declaration on 16 of the 32 panels, even for a different deterministic test. For example, on the first reserved panel, the negative log maximum null mass for the clear comparison was 1.403. A null could give the observed vector probability about 0.246. The cutoff requires at most 0.0125. The obstruction arises despite 525 clear-comparison loops in 57 works.
+
+\paragraph{How much depends on the possible endings?}
+When adverse paths had to retain the initial defect count, we could construct the obstruction on just one panel. The broader bound relies on allowing rare adverse outcomes across many loops of a work. Describing what counts can actually be reached after a given objection and a permissible repair is therefore a substantive design question. Failure to find a restricted witness gives no assurance of control.
+
+For the two repair-only rows of Table~\ref{tab:caps}, with $D$ starting defects of which $h$ were named, the alternative counts run from $D-\min(1,h)$ or $D-h$ to $D$. Keep the chosen count unchanged thereafter. Thirteen obstructions therefore survive even without new damage on the alternative paths. These post-hoc restrictions leave every fitted probability in place. They change only the allowed outcomes of the adverse law.
+
+\paragraph{Does the actual first edit narrow the bound?}
+In an additional post-hoc check we imposed one restriction from the simulator. Only units named in the first block can change status before the second review. If $D$ is the set of initially defective units and $F$ the set named, an approval at round two can leave between $|D\setminus F|$ and $|D\setminus F|+|F|$ defects. The unnamed units keep their labels and the named units can have either label. For later endings we retained all counts since later blocks may name other units. This is an outer bound under local edits. In practice, changing a shared definition or dependency can affect other units.
+
+Across 22,013 scored loops in the same 32 panels, this removed 300,192 second-round cells. It improved the worst log gain by more than $10^{-10}$ in 1,583 loops against pooling but in just four against equal difficulty. Among 17,542 loops in the clear comparison only one minimum improved by that much. The same 13 panels passed and the same 16 faced the point-mass obstruction. Removing many impossible outcomes has little effect when the worst losses remain available.
+
+\paragraph{Sensitivity to the unit of independence.}
+Grouping by work and reviewer instead gave 26 joint passes. Treating every scored loop as independent gave 23. The stake changes with the grouping, so counts need not be monotone. Both alternatives split shared sources of difficulty. A fresh context prevents a reviewer from reading a previous exchange, yet the same input can elicit the same mistake. We retain the work as the unit.
+
+\paragraph{Sensitivity to shared difficulty.}
+In a separate post-hoc check on the eight original development seeds 0 through 7, we changed the variance shares above. With no shared unit trait across settings $(0,0,1)$, the work-level test passed on eight panels. With the reference shares it passed on one, and with fully shared initial unit traits $(1,0,0)$ on one. Work shifts and author effects remain. Seeds identify generator runs, not identical continuations under each setting. Sharing changes which defects are clear as well as which ones are later missed. These eight draws cannot determine the right dependence model. We excluded them from the 32-panel screen.
+
+\paragraph{Other settings and known failure cases.}
+The work-level mixture never declared the joint claim across 24 panels with equal reviewer rates within tiers, no persistent unit differences, or four-rate dynamics (eight each). These settings do not each place the score at the boundary, and zero passes in 24 is weak evidence about a 1.25\% tail. The proof supplies the conditional error argument. The method also made no declaration among the 81 ordered sparse outcomes from Section~\ref{sec:method}, or on the original 701-loop panel. The nine-work construction in Section~\ref{sec:method} allows first reviews to change across draws, so it does not define a null law conditional on one set of first reviews. The six-coin example and the 19-work law in Appendix~\ref{app:nineteen} both hold first reviews fixed.
+
+\input{randomization}
+
+\subsection{The benchmark for repeated misses}
+
+The comparison with first looks has its own dependence problem. Omitting the target work from its benchmark does not stop two works sharing many of the same benchmark observations. One precise alternative is to condition on the entire collection of first looks and completed loops, the survivor lists, and the labels before drawing any second looks. For each contributing work let $u_i$ be its resulting reference share and $Y_i$ the fraction recovered on second looks, averaging over defects that survived unchanged and unnamed on approved versions within the work. Require a positive sum of $u_i$. The null is
+$\sum_i\mathrm E[Y_i\mid\text{fixed records}]\ge0.8\sum_i u_i$.
+Assuming independent second-look blocks across works given these records, the product of $1+0.8u_i-Y_i$ has expectation at most one by the same argument as Equation~\ref{eq:product}. Require the comparison both overall and for clear defects.
+
+At the most stringent Holm step this conditional check passed on 20 of 32 complete reference panels. The comparison is with the \emph{recorded} benchmark. A claim about the unknown rate in a fresh population of first reviews would require accounting for benchmark uncertainty. The conditional test gives no such guarantee. Save the benchmark, grades and eligible cases before any second looks. Keep subsequent regrading in a separate record and report every change.

@@ -1,0 +1,77 @@
+\section{Reconstructing the last decision}
+
+We used the public source and run archive of Cross-Review Bench 1.0.0 \citep{le2026}. Track C assigns a repair to Claude Code or Codex, with a reviewer from Claude Code, Codex or Antigravity, or with an instruction to inspect its own change and fix any defects found. We call the latter group the self-review controls. The instruction does not establish how much inspection took place. The 224 public runs concern 28 changes in nine projects. Ten flagged for contamination have no score. Of the 214 scored runs, 56 have no separate reviewer. The remaining 158, all with a separate reviewer, form our study population. The counts in this paper describe the public subset. There is no random sample of changes or production deployments.
+
+\paragraph{Matching rule.}
+We joined on run identifier and checked the change, fixing system, reviewer and hidden tests. A defect counts as fixed if its hidden tests pass. A partial fix that fails them leaves a residual. We count only original keys and exclude new defects from this outcome. Within a run, we pooled completed \textsc{approve} and \textsc{revise} events from all of that reviewer's sessions and took the latest completion time. All 158 had a unique latest event. The corresponding session metadata agreed in 157 cases and was missing for one \textsc{revise}. Fifteen runs involved multiple sessions, 13 had overlapping session intervals and three had different final labels across sessions. Selecting the first decision instead would retain just 29 approving runs, five with a residual. Of 121 runs moving from \textsc{revise} to \textsc{approve}, 18 ended with a residual. Reviewers could retain context across rounds.
+
+\paragraph{How much of the link can we verify?}
+The release tests the workspace the repair process leaves behind. A matched run identifier establishes a common run, even when the reviewed versions differ. We inventoried the session, event, summary and test fields (Supplement B). All 150 approval summaries had null scope. No run supplied paired tree identifiers at review and test. Zero approvals qualify for a verified whole-change comparison on the same tree. Its defect rate is undefined. The 23 affected workspaces answer the run-level question only. Supplement C gives two indistinguishable histories for those two observations and a prospective recording procedure.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Restrictions on the 150 runs with a final approval. Subsets overlap. The last column counts changes that account for at least one affected run.}
+\label{tab:links}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Restriction & With residual / runs & Share & Changes\\
+\midrule
+All & 23/150 & 15.3\% & 8/28\\
+Only one session & 21/137 & 15.3\% & 8/28\\
+Session endings agree & 22/147 & 15.0\% & 8/28\\
+Last round lists no issues & 23/145 & 15.9\% & 8/28\\
+Restricted activity after request & 5/28 & 17.9\% & 4/16\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As an additional post-hoc audit, we searched the selected session's output events for the final workspace diff. In one of the 150 approving runs a single event field contained that entire text. In three others every file section appeared somewhere in the session. We ignored trailing newlines only. This checks text inclusion anywhere in a session, without assigning it to a particular round. A match can predate the decision. A missing match can reflect truncation, different formatting or direct file inspection. Neither observation certifies a snapshot.
+
+The last row of Table~\ref{tab:links} requires one session, a review request count matching the completed verdict count, an explicit end and only review-control tool events after the last request. This even excludes read-only shell activity. The restriction loses twelve changes and can select on difficulty. Activity types establish neither the reviewed scope nor byte identity.
+
+\subsection{Sensitivity to version disagreement}
+
+Suppose each approval covered the whole change and at most $k$ of the 150 runs changed binary keyed-defect status between the reviewed version and the final test. Then the count with a residual at approval lies in
+\[
+  [\max(0,23-k),\,\min(150,23+k)].
+\]
+Every endpoint can be attained by changing only positive or only negative outcomes. The logs supply no informative upper bound on $k$. Without a restriction the entire range from zero to 150 remains possible, even granting whole-change scope. An approval limited to one issue would require a different target even with identical files.
+
+\paragraph{What could be inferred from the score table alone?}
+The score rows omit these verdicts. Given only a hypothetical $a>0$ approvals and 27 affected repairs among 158, assigning approvals first to unaffected or first to affected runs gives sharp bounds $[\max(0,a-131),\min(a,27)]$ on their overlap. At $a=100$ the range is 0 to 27, and at $a=140$ it is 9 to 27. Even the actual total of 150 allows 19 through 27. The session join fixes the overlap at 23. Matching the exact version remains a separate question.
+
+\section{Where the remaining defects occur}
+
+For each change we asked whether any standalone reviewer ever missed a defect in the original key. A single miss places a change in the first row of Figure~\ref{fig:groups}, regardless of which system missed it or who later handled the repair. A miss means that the benchmark credited no finding for that key. The reviewer may have noticed more than it reported, and matching can err. We chose the grouping after inspecting the benchmark. It needs the key and is unavailable on new, unlabelled code.
+
+\begin{figure}[htbp]
+\centering
+\begingroup\small
+\newcommand{\shares}[2]{\textcolor{rust}{\rule{#1pt}{8pt}}\textcolor{sea!17}{\rule{#2pt}{8pt}}}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Standalone reviews & Residual share among approvals & Runs & Changes\\
+\midrule
+Any miss & \shares{96.14}{67.86} & 17/29 & 6/6\\
+No miss & \shares{8.13}{155.87} & 6/121 & 2/22\\
+\bottomrule
+\end{tabular}
+\endgroup
+\caption{Each bar spans 100\%. Dark segments show the proportion of approving runs with a residual in the tested workspace. The final column counts changes with any such run.}
+\label{fig:groups}
+\end{figure}
+
+\paragraph{Was it the same defect?}
+On each of the six changes, standalone reviews missed just one distinct original defect. Matching the change and defect identifiers showed that \emph{all 17} affected approving runs on these changes retained that very defect. One also retained a second defect.
+
+In a further post hoc check, the assigned reviewer's system had at least one standalone miss on that key in 19 of the 29 approving runs. The defect survived in 13 of those 19 and in four of the ten where only other systems missed it. This matches systems across the full archive. We cannot tell whether the assigned reviewer overlooked that defect during repair or whether the version it inspected contained it.
+
+\paragraph{Comparing defects in the same repair.}
+Five of the six changes had multiple defects, compared with four of the other 22. More defects give a change more chances both to be missed and to fail a test. To hold the change and repair run fixed, consider the 24 approving runs on those five changes. The missed defect remained in 15 of 24 opportunities. The other defects in the same runs remained in just one of 33. Fourteen runs retained only the missed defect, one retained both types and nine retained neither. On each of the five changes, the missed defect had the higher residual fraction. Averaging the five differences equally gives 56.3 percentage points. These are repeated observations on five changes.
+
+In the same five changes under the self-review instruction, the missed defect remained in five of ten opportunities and the other defects in zero of 14. Those ten runs have no separate approval. The pattern in both arms suggests that some defects may also be harder for the fixing agent to repair.
+
+\paragraph{Sensitivity across changes.}
+Across all 28 changes in Figure~\ref{fig:groups}, the run-weighted difference is 53.7 percentage points (58.6\% versus 5.0\%). Giving every change equal weight after averaging its approving runs gives 56.9\% versus 4.5\%, and 15.8\% overall. Dropping each project in turn leaves a run-weighted difference of 38.9 to 58.5 points. Only six changes had a standalone miss. The overlapping deletions check whether one project drives the gap. All comparisons are descriptive. We make no significance tests or population claims.
+
+How much version disagreement could reverse the sign of this difference? Keep group membership and the approval list fixed. Moving one residual out of the first group lowers the gap by $1/29$, more than the $1/121$ from adding a residual to the second. Even after changing 15 run outcomes, $2/29>6/121$. With 16 altered run outcomes, $1/29<6/121$. This is the sharp threshold if later edits can introduce defects. If edits after approval can only remove keyed defects, a reversal requires at least 65 discrepant run outcomes. The second group would need 71 positives at approval, since $70/121<17/29<71/121$. These limits count changes in binary status. An extensive rewrite could leave that status unchanged. The logs do not identify either direction or the number of discrepant runs.

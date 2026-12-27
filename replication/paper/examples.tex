@@ -1,0 +1,50 @@
+\section{A passing record with 701 scored loops}
+\label{sec:method}
+
+The forecast predicts the round of approval (2 through 8, or 9 for no approval) and the number of remaining defects. An initial block starts a scored loop. In one simulation, 76 of 81 works contributed 701 scored loops. The proposed jackknife rule, called H3, passed all three contrasts against a margin of 0.01 nats per scored loop. The error budget for the joint claim was $1/80$.
+
+At the seed 3 fit the recorded excess against pooling was 53.006274. Keep 72 works fixed. Independently switch each of nine works between the original record and a lower-scoring alternative. The alternative can approve immediately or block naming one to four units and decline all edits before any later ending. Each unit keeps its original status. Minimise against pooling within those choices, retaining the original work when better for the null. This construction can change which loops enter the denominator.
+
+We chose probabilities to keep this passing record as likely as possible under the null. For observed and alternative excesses $s_i,a_i$, solve $\sum_i\min(s_i-a_i,c)=-\sum_i a_i$. This gives $c\simeq13.21418$. Retain the observation with probability $\min(1,c/(s_i-a_i))$, taking one at a tie. This is the proposition in Section~\ref{sec:envelope} applied to complete work records. The all-original vector has 701 scored loops and positive probability, so the expected denominator is positive. Rounding down to thousandths can only reduce expected excess. The nine cutoffs are 999, 518, 619, 600, 843, 888, 663, 726 and 622.
+
+The resulting expected excess is $-0.072595$ nats. With probability 0.0430743 all works repeat the passing record. A deterministic rule passing it would make at least 43 false declarations per thousand draws in expectation under this law, against a budget of 12.5. A randomised rule could pass it with probability at most $0.0125/0.0430743=0.2902$. A uniform guarantee must cover even a law constructed after inspecting scores.
+
+\subsection{The decision being checked}
+
+The design uses 23 calibration works and 58 new works. Each has six reviewer settings and two standards in the forecast experiment. The four materials are functions, patches, mathematical solutions and protocols, with 8, 4, 4 and 67 units per work. For a reused work, omit its own calibration reviews before fitting. The proposed forecast allows reviewer differences and persistent differences in difficulty among units. The first rival pools reviewers within tier. The second gives defects nearly equal detection difficulty. The third repeats the second comparison after fitting detection on clear defects and limiting evaluation to works whose starting defects are all clear, including clean starts. A defect is clear if the strong settings name it on at least half of their eligible first looks. The design supplement gives the full tables and fitting procedure.
+
+The original rule estimates $\sum G_i/\sum K_i$. Delete each work in turn, multiplying other weights within that material and start class by $n_s/(n_s-1)$ in a stratum of size $n_s$. Include works with zero scored loops. Pool singleton strata, joining a lone singleton to the smallest remaining stratum. For deletion estimates $J_{si}$ let
+\[
+ V_s=\frac{n_s-1}{n_s}\sum_i(J_{si}-\bar J_s)^2,\quad
+ V=\sum_s V_s,\qquad
+ \nu=V^2\bigg/\sum_s\frac{V_s^2}{\max(1,m_s-1)},
+\]
+where $m_s$ counts contributing works. Subtract $t_{0.9875,\nu}\sqrt V$ from the full estimate. Undefined means or a variance no greater than $10^{-12}$ give no pass. Require all three lower limits above 0.01 under both ordinary and adverse readings. Complete constructed records agree under both. A gated four-rate comparison cannot rescue a failure. Both this jackknife and the follow-up remain exploratory.
+
+\subsection{Holding the first reviews fixed}
+
+The first example allows the scored set to change. A second construction keeps all first decisions, flags and the same 701 scored loops, including 537 eligible for the clear comparison. Fix 75 works at their seed 3 records. Give each of six mathematics works an independent fair coin. On one face retain its entire observed ending vector. On the other, each blocked loop keeps its recorded ending or repairs a subset of defects named on the first look and makes no further edits. If $h$ of $D$ defects were named, consider counts from $D-h$ to $D$ at each later approval round or the cap. Choose the smallest pooled excess among these and the recorded ending. No constructed path damages a correct unit. This changes 55 of 62 scored endings on those six works when all coins switch.
+
+\begin{table}[htbp]\centering\small
+\caption{Work totals against pooling, in nats after subtracting the margin. Numbers identify simulated works within the two sets.}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Work & Scored & Recorded & Alternative\\
+\midrule
+Calibration 2 &12& 2.4562&$-13.6404$\\
+Calibration 3 &7& 3.2557&$-13.7460$\\
+Calibration 5 &7& 3.9737&$-11.9220$\\
+New 7 &12& 4.1929&$-14.7669$\\
+New 8 &12& 0.1166&$-20.4230$\\
+New 11 &12& 5.3234&$-14.2881$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The total switches from 53.006274 to $-55.098652$, giving expected excess $-1.046189$ and expected gain 0.008508. Among all 64 outcomes, only the all-original one passes. Its three lower limits are 0.021678, 0.065334 and 0.010256. Thus the conditional probability of a false pass is exactly $1/64$. As in the six-coin illustration, the probability of one passing vector already exceeds the budget. A second law uses 19 independent works with unequal retention probabilities on the same restricted support. Its false declaration probability is 2.5698\% (Appendix~\ref{app:nineteen}). Both calculations concern synthetic records. Neither estimates how often these paths occur in practice.
+
+\paragraph{A sparse example.}
+With the seed 0 fit, each of four new, initially clean mathematics works contributes one loop in the closed Claude-S setting. That reviewer flags two correct units and revision spoils both. One may subsequently be repaired. Every other loop approves immediately. The three possible endings (round, defects) are $(3,2)$, $(4,2)$ and $(5,1)$, with probabilities $3/5,1/5,1/5$ independently per work. The last two comparisons have expected gains $-0.008968$ and $-0.007772$. Of the 81 ordered outcomes only the four permutations with three first endings and one second ending pass, for total probability $4(3/5)^3(1/5)=108/625$. That exceeds even the original 5\% budget across all four hypotheses. These examples refute an error guarantee for the decision. They give no estimate of the forecast's accuracy on live reviews.
+
+\paragraph{Relation to prior work.}
+\citet{romano2004} distinguishes pointwise and uniform behaviour of studentised tests. Here the outcomes are bounded and the failure is witnessed at the actual finite design size. \citet{choe2024} study time-varying forecast-score differences using sequential inference. Our conditional test holds the initial panel fixed and uses independent heterogeneous work vectors for a single decision. The support of each forecast pair supplies a different loss bound.

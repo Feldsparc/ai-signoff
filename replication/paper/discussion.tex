@@ -1,0 +1,16 @@
+\section{What to record when a reviewer signs}
+
+\paragraph{What this analysis adds.}
+Prior work has examined iterative review of software changes \citep{wang2026b}, paired detection of planted errors \citep{song2026} and reliability under repeated testing \citep{littlewood1981}. Cross-Review Bench scores the hidden tests separately from the verdict and provides repeated reviews of the original changes \citep{le2026}. The related study \emph{Choosing AI Code Reviewers at Fixed Inspection Capacity} uses repeated verdicts from the same release. Our audit reuses those observations and links repair decisions to final tests and missed defect identifiers. These analyses cannot count as independent replications. A separate methods note examines why scoring the timing and residual count together can reward a forecast for timing alone.
+
+\paragraph{Threats to interpretation.}
+Only eight changes contributed the 23 affected approving runs. Planted defects may recur in related forms and a run can be counted on more than one defect in the prediction analysis. We keep each change intact in held-out prediction. The same reviewer families contribute to the standalone judgements and to repairs. Grading errors, public tasks, shared training and shared author difficulty can all create associations. We describe one release. Leaving out a project establishes neither independence nor causation. The ten excluded runs could differ systematically. A keyed test can miss a new bug or an incorrect behaviour outside its coverage.
+
+\paragraph{A direct audit.}
+For each completed decision, retain the scope, an immutable tree identifier, review time, reviewer and the policy defining a block. Test that tree against a reference independent of the decision. Record any later edit and test the final tree separately. Keep stalled, missing and capped runs visible. Report approval coverage, the probability of any defect among approvals and the frequency of a defective approval per initiated run. Show both equal-run and equal-change estimates. A future comparison of same-system and different-system second reviews should hold the version fixed, randomise assignment and blind graders to the verdict. The two-work pilot and stopped design in the supplement cannot supply this comparison.
+
+\paragraph{Conclusion.}
+In this release every one of the six changes with a missed standalone defect contributed at least one approving run ending with a residual. Only two of the other 22 did. Shared difficulty is a plausible explanation because the same defects also survive in the controls instructed to self-review. We can identify which runs warrant inspection. We cannot assign a defect rate to the exact signed versions without matching those versions to tests.
+
+\paragraph{Provenance.}
+The analysis is retrospective. We adapted public scores and run metadata from Thorn Le, TLE Labs, Cross-Review Bench v1.0.0 under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. Independent reviews supplied the original verdict join, timing check and defect-level comparisons. We rebuilt these from the public records, refit the models and added within-change contrasts. Claude and Codex contributed to the design, implementation and writing. Automated review included Google Gemma. No endorsement by the benchmark authors is implied. No new participants were run.

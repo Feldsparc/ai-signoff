@@ -1,0 +1,27 @@
+\section{A conditional test for a fixed panel}
+\label{sec:forecast}
+
+The first construction in Section~\ref{sec:method} allows the initial blocks to change. We now ask about what happens after the first reviews on one particular panel. The repair-only constructions in that section apply even to this conditional question.
+
+Fix the calibration data, fitted tables, starting labels and the complete first-review panel. This fixes the scored loops, counts of units named and eligibility for the clear comparison. Condition only on information available before continuation, with no selection by later outcomes. For each eligible loop $j$ on work $i$, let $P_{ij}$ and $Q_{ij}$ be the two probability tables for the terminal outcome $y$. It records approval in rounds 2 through 8, or failure to approve by the cap, together with the remaining defect count. For one comparison define
+\[
+ g_{ij}(y)=\log\{P_{ij}(y)/Q_{ij}(y)\}-0.01,\quad
+ X_i=\sum_j g_{ij}(Y_{ij}),\quad
+ b_i=-\sum_j\min_y g_{ij}(y).
+\]
+The tables include the same 5\% uniform component, so all entries are positive. A comparison with no eligible loops remains undecided. Otherwise omit terms from works with no eligible loops. Here $a_i=-b_i$. Then $b_i>0$ and $X_i\ge-b_i$. The conditional null is $\sum_i \mathrm E[X_i]\le0$. With the denominator fixed, this means a mean log gain of at most 0.01 per scored loop. All expectations and probabilities below condition on the panel. The target differs from a ratio of expected totals over new panels.
+
+Allow the joint endings of a work to have any distribution on the Cartesian product of its score tables. Across works assume independence, allowing different laws. Some table entries may be unreachable under a particular repair protocol. We deliberately include them to make the test conservative. We revisit their role in the impossibility calculation. Common outages, updates or grading decisions can compromise the independence assumption even across works.
+
+\subsection{A test fixed before revision}
+
+There are two numerical thresholds. A gain of 0.01 nats per loop is the effect we want to establish. The factor 80 is the evidence required to risk a false declaration with probability at most 1/80 under the null. A sample mean above 0.01 alone cannot control that risk. We give each work a factor that grows with its observed gain and cannot fall below zero, even at its worst ending. Multiplying across independent works gives the evidence for one comparison.
+
+Testing by betting provides a way to control error with bounded outcomes \citep{waudbysmith2024}. Related work tests scores of sequential probability forecasts \citep{henzi2021} and studies e-variables against point alternatives \citep{larsson2024}. Here the null restricts the \emph{sum} of expectations of different works. We need no common conditional mean and make only a fixed-panel decision.
+
+Apply Equation~\ref{eq:product} separately to each contrast. Our first choice sets $t_i=0$ and $c=\max_i b_i$. The second assigns each work with $k_i$ scored loops an initial target $h_i=0.05k_i$. Choose $c$ so that $\sum_i\min(h_i,c-b_i)=0$ and take those minima as $t_i$. Such a solution exists since the sum starts negative and ends positive. This transfers some of the target away from works with particularly large possible losses. We use the arithmetic mean of the two e-values, which also has null expectation at most one. Why equal weights? For nonnegative values $E_1,E_2$ the average is at least half the larger. In a fixed mixture with weights $w,1-w$ the guaranteed fraction is only $\min(w,1-w)$, as is seen by setting one value to zero. Equal weights maximise that guarantee. This protects against choosing poorly between two fixed calculations, without asserting that the average is optimal for power. The target 0.05 was fixed for the design exercise and is distinct from the 0.01 scientific margin.
+
+A panel passes only if each average reaches 80, against pooled reviewers, equal difficulty, and equal difficulty on clear works. If any claim is false, this event implies a threshold crossing for that false claim. Testing the four-rate comparison only after all three succeed therefore retains the same error bound for the ordered family. This proof requires the stated conditional null and sampling assumptions. Completing only favourable loops, changing grades after observing the endings, or choosing the grouping by performance invalidates the argument. The calculation here requires complete panels. A missing outcome precludes a decision. A collection protocol would also have to specify the adverse reading and what information can cross works before any run.
+
+\paragraph{Support matters.}
+For example, a narrower calculation can allow each loop only its observed ending or an ending with unchanged defect count and approval in a later round or no approval by the cap. The proposition gives a valid witness when the restricted law satisfies the null. If no such witness is found, a larger set of endings might still allow one. When even the minimum total excess is positive the restricted null is empty and supplies no obstruction.

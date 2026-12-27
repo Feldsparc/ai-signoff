@@ -1,0 +1,101 @@
+\section{The calculations in full}
+\label{app:calc}
+
+\subsection{The forecast}
+\label{app:forecast}
+
+\paragraph{The process.} A work has $m$ units, and $k$ of them are defective. Fix the material, the reviewer and the standard. Each defective unit draws two chances once: the chance $r$ that a review names it, from $\mathrm{Beta}(p\kappa_p,(1-p)\kappa_p)$, and the chance $a$ that the author repairs it when it is named, from $\mathrm{Beta}(\rho\kappa_\rho,(1-\rho)\kappa_\rho)$. Each correct unit draws only the first, from $\mathrm{Beta}(q\kappa_q,(1-q)\kappa_q)$. A correct unit that is named is rewritten with chance $c$, and the new text is defective with chance $b$. A repaired unit and a rewritten one draw new chances of their kind. Every other unit keeps its chances. The loop ends with the first review that names nothing, or with the eighth. After the eighth nothing is revised.
+
+\paragraph{The exact joint probability.} Let $N_t$ be the number of units that review $t$ names, $T$ the first $t$ with $N_t=0$, or 9 if there is none, and $L$ the number of defects in the last version. The units behave independently of each other as long as the loop goes on. The event $T=t$ ties them together, because it says that every earlier review named at least one of them. We take it apart by inclusion and exclusion over the reviews that name nothing. For a set $A$ of reviews let
+\begin{equation}
+g_s^{A,t}(y,z)=\mathrm{E}\bigl[\,y^{[\text{named in review 1}]}\,z^{[\text{defective in version }t]}\,;\ \text{not named in any review of } A\,\bigr]
+\end{equation}
+for one unit that starts in state $s$, defective ($\mathsf d$) or correct ($\mathsf c$), where the reviews go on whatever happens. For $t=2,\dots,8$ and $n\ge 1$ the probability $P(N_1=n,\,T=t,\,L=\ell)$ is the coefficient of $y^n z^\ell$ in
+\begin{equation}
+\label{eq:joint}
+\sum_{A\subseteq\{2,\dots,t-1\}}(-1)^{|A|}\,\bigl(g_{\mathsf d}^{A\cup\{t\},t}(y,z)\bigr)^{k}\,\bigl(g_{\mathsf c}^{A\cup\{t\},t}(y,z)\bigr)^{m-k}.
+\end{equation}
+For $T=9$ it is the coefficient in the same sum over all $A\subseteq\{2,\dots,8\}$ with $g^{A,8}$ in place of $g^{A\cup\{t\},t}$. When the first review names nothing, the loop ends at once with $L=k$.
+
+For one unit $g$ follows from a recursion. Let $u(r)$ be the weight of being correct with chance $r$, and $v(r,a)$ that of being defective with chances $r$ and $a$. Write $U=\sum_r r\,u(r)$ and $V=\sum_{r,a} a\,r\,v(r,a)$, and let $w_q$, $w_p$ and $w_\rho$ be the weights of the three Beta distributions. A review that may or may not name the unit, with the revision after it, gives
+\begin{align}
+u'(r)&=(1-r)\,u(r)+(1-c)\,r\,u(r)+\bigl(V+c(1-b)\,U\bigr)\,w_q(r),\\
+v'(r,a)&=(1-r)\,v(r,a)+(1-a)\,r\,v(r,a)+c\,b\,U\,w_p(r)\,w_\rho(a).
+\end{align}
+A review of the set $A$, which does not name it, gives $u'(r)=(1-r)u(r)$ and $v'(r,a)=(1-r)v(r,a)$. All integrands are polynomials, of degree 8 at most in $r$ and 7 in $a$. So Gauss--Jacobi rules with ten and four points give the exact integrals. We evaluate Equation~\ref{eq:joint} at the $(m+1)$th roots of unity in both variables and get the coefficients by a discrete Fourier transform. There is no simulation in a forecast.
+
+\paragraph{What the forecast knows.} Before the first review, $k=0$ has probability $1/2$, and each $k$ from 1 to $K=\min(\lceil m/2\rceil,10)$ has $1/(2K)$. When the first review has named $n\ge 1$ units, the forecast for $t=2,\dots,9$ and $\ell=0,\dots,m$ is
+\begin{equation}
+F(t,\ell)\;\propto\;\sum_{k=0}^{K} P(k)\;P(N_1=n,\,T=t,\,L=\ell\mid k).
+\end{equation}
+In the data $T$ is the review that approves, and $n$ is the number of units that the blockers of the first review are raised against. A review can also block without naming any unit, and the model has no such case. When the first review does so, we know only that it blocked, and the right side is summed over all $n\ge1$. When a later one does so, the loop goes on. Five percent of every forecast is spread evenly over all $8(m+1)$ outcomes, so that a single surprise cannot decide a comparison. The mean forecasts, the 80\% sets and the shortfall leave this share out. The shortfall is the mean score that the forecast expects if it is right, less the one that it gets. If $n$ is so unlikely that rounding errors would matter, the program weighs first, by logarithms, how many defects there are and how many of them were named.
+
+\paragraph{The rivals.} \emph{Pooled} replaces $p$ and $q$ by their means over the three reviewers of the tier. \emph{Alike} lets $\kappa_p$ go to infinity, so that every defect has the same chance $p$. \emph{States} is a chain with two states. A clean work is approved with chance $\alpha$, one with a defect with chance $\beta$. After a blocking review a work with a defect becomes clean with chance $\mu$, and a clean one gets a defect with chance $\sigma$. With $x_t$ and $y_t$ for the chances that the loop is still running at review $t$ with a clean work and with a defective one,
+\begin{equation}
+\begin{aligned}
+P(T=t,\,L=0)&=\alpha x_t, & x_{t+1}&=(1-\sigma)(1-\alpha)\,x_t+\mu\,(1-\beta)\,y_t,\\
+P(T=t,\,L>0)&=\beta y_t, & y_{t+1}&=\sigma\,(1-\alpha)\,x_t+(1-\mu)(1-\beta)\,y_t.
+\end{aligned}
+\end{equation}
+It starts with $x_1=y_1=1/2$, and the loops that are never approved have $(1-\alpha)x_8$ and $(1-\beta)y_8$. Our forecast meets this rival with less than it knows: it is summed over $n\ge1$, and of $L$ it says only whether it is zero. Both then spread their five percent over 16 outcomes.
+
+\subsection{How the rates are fitted}
+\label{app:fit}
+
+A cell is a reviewer under a standard in a material. Its first looks are the passes of the calibration, without those at the work that the forecast is about. Let unit $i$ in cell $j$ have been named in $x_{ij}$ of $t_{ij}$ first looks. As defective we count every unit that was known to be so when the fit was made, also when only an objection during the calibration had shown it. A defective statement of a protocol counts as named when a blocker merely cites it, too. A correct unit counts as named when it meets a false objection. With mean $\mu_j$ and a spread $\kappa$ that all cells of a material and standard share, its likelihood is
+\begin{equation}
+\prod_i \frac{\mathrm{B}\bigl(\mu_j\kappa+x_{ij},\,(1-\mu_j)\kappa+t_{ij}-x_{ij}\bigr)}{\mathrm{B}\bigl(\mu_j\kappa,\,(1-\mu_j)\kappa\bigr)}.
+\end{equation}
+The log odds of the $\mu_j$ follow a normal distribution with centre $\nu$ and width $\omega$. We choose $\nu$, $\omega$ and $\kappa$ so that the marginal likelihood times a weak prior is largest. Given these three, $\mu_j$ is estimated by its posterior mean. A cell with few looks therefore leans on the others. The prior is flat in $\nu$, normal in $\log\omega$ with mean 0 and standard deviation 1, and normal in $\log\kappa$ with mean $\log2$ and standard deviation 1.5. All of this is done on a grid. It has 81 values of $\mu_j$ from 0.0003 to 0.9985 in equal steps of the log odds, and $\nu$ takes every second of them. The width $\omega$ is 0.25, 0.5, 1, 1.5, 2 or 3, and $\kappa$ takes 31 values from 0.15 to 60 in equal steps of the logarithm. The normal distribution of the log odds is restricted to the 81 values and sums to one over them. For the comparison with clear defects alone the chances of detection are fitted to these defects, and everything else stays as it is. The chance of repair is fitted in the same way, with a mean for each material and one spread for all four. Here the looks at a defect are the times that a review named it to its author, and the finds are its repairs. The chances $c$ and $b$ rest on few cases. They are shares with two imagined cases added. There is one $c$ for each material and standard, with the imagined cases at 70\%, and one $b$ for each material, with 5\%. The rates $\alpha$, $\beta$, $\mu$ and $\sigma$ of \emph{states} are shares, too, each from the cases of one cell alone, that is of one material, reviewer and standard. With $h$ hits in $n$ cases the rate is $(h+2)/(n+4)$. The cases are the passes over clean works and over works with a defect, whose hits are the approvals, and the revisions after a first review that blocked. A revision of a work with a defect hits when no defect is left, and one of a clean work when there is a defect afterwards. When the first review blocked without naming a unit, nothing is revised, and this counts as a case without a hit.
+
+\subsection{Product bounds under independence}
+\label{app:bets}
+
+\paragraph{The bet.} Let $d_1,\dots,d_n$ be independent numbers, one from each work, none of them above 1, and let the sum of their expected values be zero or more. Then for every stake $\lambda\in[0,1]$
+\begin{equation}
+\label{eq:bet}
+P\Bigl(\prod_{i=1}^n(1-\lambda d_i)\ge 1/\alpha\Bigr)\;\le\;\alpha\prod_{i=1}^n\bigl(1-\lambda\,\mathrm{E}d_i\bigr)\;\le\;\alpha .
+\end{equation}
+The first step is Markov's inequality, with independence, and the second holds because a geometric mean is never above the arithmetic one. The $d_i$ need not have the same distribution. \citet{waudbysmith2024} describe the family of methods to which this belongs. To test a claim we choose the $d_i$ so that the sum of their expected values is zero or more when the claim is false. The claim is accepted when the product reaches $1/\alpha$. A limit is the last value of the parameter that is not ruled out in this way. Where we name no other stake, $\lambda=1$. We also print lower limits for averages of shares, on which no claim rests. They are upper limits for the average of $1-x_i$, taken from one, where the product in Equation~\ref{eq:bet} is averaged over $\lambda=\frac14,\frac12,\frac34$ and 1.
+
+\paragraph{H1, parts (a) and (c).} Suppose that work $i$ started with $D$ defects that were known before any review, and that it was approved in $K$ loops, with $e_1,\dots,e_K$ defects at the end. There all defects count that are known when the collection is over. Its share in (a) is $x_i=\frac1K\sum_{j}\min(1,e_j/D)$. In (c), where $D=0$, it is the share of its approvals under which it holds a defect. For the claim that the average share is below $\theta$ we take $d_i=(x_i-\theta)/(1-\theta)$ and $\lambda=1$. The upper limit then has a closed form,
+\begin{equation}
+1-\alpha^{1/n}\Bigl(\prod_{i=1}^n(1-x_i)\Bigr)^{1/n}.
+\end{equation}
+It is 1 as soon as a single work has the share 1.
+
+\paragraph{H1, part (b).} Let $x_1,\dots,x_n$ be the shares of the works in mathematics and $y_1,\dots,y_k$ those of the others, both as in (a), and let $\theta=0.2$. For a difference $\delta$ between the two averages we bet at all works together, with the product
+\begin{equation}
+\prod_{i=1}^{n}\bigl(1+s\,(x_i-\delta-\theta)\bigr)\,\prod_{j=1}^{k}\bigl(1+\tfrac{ns}{k}\,(\theta-y_j)\bigr),\qquad s=\min\Bigl(\frac{1}{\theta+\delta},\ \frac{k}{n(1-\theta)}\Bigr),
+\end{equation}
+where the first term is left out when $\theta+\delta\le0$. The stakes are the largest for which no factor can be negative. The sum of the expected gains is $ns$ times the difference of the two averages less $\delta$. If the averages differ by $\delta$ or less, it is zero at most, and the argument of Equation~\ref{eq:bet} applies. The lower limit is the last $\delta$, on a grid from $-1$ in steps of 0.001, before the first one that is not ruled out. The claim holds when $\delta=0$ is ruled out, so when this limit is 0 or more. If even $-1$ is not ruled out, there is no limit. The interval that we print ends at the upper limit of the average $x_i$, with the product averaged over the same four stakes, because the difference cannot be larger.
+
+\paragraph{H2.} Let $y_i$ be the share of the survivors in work $i$ that a second look finds, and $u_i$ the share that first looks lead us to expect. For the claim that the ratio of their averages is below $\theta$ we take $d_i=y_i-\theta u_i$. Both are averages over the survivors of work $i$, and every survivor of every loop counts the same. To $y_i$ a survivor adds the share of its second looks by the same reviewer that name it. To $u_i$ it adds what this reviewer's first looks under the same standard did at the other works of the material: the share of the defects of its kind that they name, averaged over the looks at each work and then over these works. It adds zero when no other work has such a defect.
+
+\paragraph{H4.} For each work let $h$, $f$ and $e$ be the shares of its sets in which the whole was approved, in which all four quarters were approved, and the average share of quarters approved. The approval index is the average of $h-f$ over the average of $e-f$. For the claim that it is below $\theta\ge0$ we take $d_i=(h_i-f_i)-\theta(e_i-f_i)$, and for the claim that it is above $\theta\le1$ the negative of this number. For the count index let $s_i$ be the share of the objections to work $i$ that the reviews of the whole raised. Limits for the average of the $s_i$ come from bets as in H1 with $\lambda=1/2$, and the index of an average $s$ is $\log_4((1-s)/s)$. It is 0 at $s=1/2$ and 1 at $s=1/5$. A work without any objection has no $s_i$. H4 counts as undecided when it could not succeed at the last step of Holm's rule even with $h=f$ and $s_i=1/2$ in every work and with the differences $e-f$ that we saw.
+
+\subsection{The original jackknife interval for H3}
+\label{app:jackknife}
+
+The gain is a mean over loops, $\sum_w G_w/\sum_w n_w$, where $G_w$ adds up the differences in log probability over the $n_w$ scored loops of work $w$. Works are drawn in strata of material and kind of start. Strata with a single work are put together, and if there is only one of them, its work joins the smallest other stratum. We leave out one work after another, give its weight to the others of its stratum, and calculate the mean anew. With $J_{si}$ for the mean without work $i$ of stratum $s$, which holds $n_s$ works, the variance is $\sum_s \frac{n_s-1}{n_s}\sum_i (J_{si}-\bar J_s)^2$. The degrees of freedom follow from Satterthwaite's formula, where a stratum counts with its works that have a scored loop, less one, but at least with one. Works without a scored loop stay in the sample, because in another sample they might have had one. In the comparison with clear defects alone, so do the works whose starting defects are not all clear.
+
+\subsection{The comparison within works}
+\label{app:within}
+
+Is a defect that a reviewer misses harder than the others of its work, or is only the work hard? Take one reviewer and one work with the defects $D$. The reviewer took $L$ first looks at its unchanged text, and look $l$ named the defects $H_l\subseteq D$. Suppose that look $l$ names defect $u$ with odds $\gamma_l\,o_{k(u)}$, independently of all others. The factor $\gamma_l$ may be anything, so a work can be hard and a look can be weak, and $o_k$ belongs to the kind of the defect. Given that the look named $h$ defects, $\gamma_l$ cancels, and
+\begin{equation}
+c_l(u)=P\bigl(u\in H_l\,\big|\,|H_l|=h\bigr)=\sum_{C\ni u}\prod_{v\in C}o_{k(v)}\Big/\sum_{C}\prod_{v\in C}o_{k(v)},
+\end{equation}
+where $C$ runs through all choices of $h$ defects from $D$. For every look $l'$ that missed a defect we compare how often the other looks found it with how often they would find it by this chance,
+\begin{equation}
+R=\frac{\frac12+\sum\frac1{L-1}\sum_{l'}\sum_{l\ne l'}\bigl|H_l\setminus H_{l'}\bigr|}{\frac12+\sum\frac1{L-1}\sum_{l'}\sum_{l\ne l'}\sum_{u\in D\setminus H_{l'}}c_l(u)}.
+\end{equation}
+The outer sums run over the works with at least two defects and over the reviewers in question, as far as they took at least two first looks at the work. The two sums have equal expectation given the true odds and independent looks under the stated model. A defect that is harder than its kind explains is missed again and again and pushes $R$ below one. A look that named every defect adds the same to both sums and so draws $R$ towards one. $R$ describes repeat misses relative to the defect-type model. Even with known odds and independent looks, the expected ratio can fall below one under that model.
+
+The simplest comparison stays within a kind of defect and sets $c_l(u)$ to the observed fraction of that kind named on look $l$. This needs no fitted odds. The cross-kind analysis instead estimates odds from the other works. Let a look at a work with $n_a$ and $n_b$ defects of the kinds $a$ and $b$ have named $h_a$ and $h_b$ of them. Then
+\begin{equation}
+\frac{o_b}{o_a}=\frac{\varepsilon+\sum h_b(n_a-h_a)/(n_a+n_b)}{\varepsilon+\sum h_a(n_b-h_b)/(n_a+n_b)},\qquad \varepsilon=\tfrac1{200},
+\end{equation}
+with sums over all first looks of the same reviewer at the other works of the material, under every standard. This is the estimate of \citet{mantel1959}. The small number $\varepsilon$ keeps both sums above zero. A larger one would make the kinds look closer together than they are, and then $R$ falls below one although no defect is hard. The estimate also holds when there are many looks with few defects each \citep{breslow1981}. The average rate of each kind would not do, because averages over unlike works lie closer together than the odds inside one work. The descriptive interval of $\log R$ comes from the jackknife above, with $c_l(u)$ held fixed and with works in strata of material and study. The sample holds every work with a starting defect at which the reviewers in question looked, and the works that add to the sums give the degrees of freedom. For clear defects alone all of this is repeated, the odds included. These intervals omit fitting uncertainty. A procedure intended for inference would have to account for changes in the odds across deletions and validate its coverage.
+
+For example, condition on seeing one of two defects on each independent look. Let the probability of naming the first be $p=4/5$. Estimating this probability with one outside hit indicator $Z$ and the displayed smoothing gives $\hat p=(\varepsilon+Z/2)/(2\varepsilon+1/2)$. The true probability of different hits is $2p(1-p)=8/25$. The plug-in expectation $p(1-\mathrm E\hat p)+(1-p)\mathrm E\hat p$ is $11/34$. The difference persists even with an independent fitting case.
